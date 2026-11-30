@@ -69,7 +69,7 @@
 ### 1.1 ツールのインストール
 この節では、FPB-RA4E2 の開発に使用するツールである、 e² studio と Tera Term をインストールする。  
 
-#### e² studio
+#### 1.1.1 e² studio
 e² studio をインストールする手順を示す。  
 1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
 
@@ -99,7 +99,7 @@ e² studio をインストールする手順を示す。
     >確認：次の画面が表示されればインストール成功   
     <img alt="インストール完了の画面" src="../images/R1_e2install_09.png" width=60%>  
 
-#### Tera Term
+#### 1.1.2 Tera Term
 Tera Term をインストールする手順を示す。  
 1. [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases) にアクセスする。  
 
@@ -150,7 +150,7 @@ Tera Term をインストールする手順を示す。
 ### 1.3 インストールできたことの確認
 本節では、 ツール・ドライバがインストールできたことの確認として、e² studio と Tera Term を起動する。  
 
-#### e² studio の起動
+#### 1.3.1 e² studio の起動
 e² studio を起動する手順を示す。
 1. 下記に示すパスから、 `e2studio.exe` を起動する。  
     >パス： C:\Users\\<user_name>\\AppData\\Local\\Programs\\Renesas\\RA\\e2studio_v2026-07_fsp_v6.6.0\\eclipse  
@@ -165,7 +165,7 @@ e² studio を起動する手順を示す。
     >確認： e² studio のウィンドウが表示されれば成功
     <img alt="e² studio 起動後の画面" src="../images/R1_e2check_04.png" width=60%>  
 
-#### Tera Term の起動
+#### 1.3.2 Tera Term の起動
 Tera Term を起動する手順を示す。  
 1. 下記に示すパスから、 `ttermpro.exe` を起動する。  
     >パス： C:\\Users\\<user_name\\AppData\\Local\\Programs\\teraterm5  
@@ -225,7 +225,10 @@ Tera Term を起動する手順を示す。
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
 この節ではプロジェクトの構成とフォルダ・ファイルの役割について記載する。  
+また、 e² studio にはソースコードの自動生成、 FSP の設定を行う機能として **コンフィグレーションエディタ** があり、コンフィグレーションエディタの構成についてもこの節に記載する。  
 
+#### 3.2.1 プロジェクト構成
+この項ではプロジェクト
 プロジェクト直下のフォルダとファイルの概要、およびユーザーによる編集の可・不可を表〇に示す。  
 **表〇：**  
 | フォルダ / ファイル名 | 概要 | ユーザーによる編集 |
@@ -238,7 +241,7 @@ Tera Term を起動する手順を示す。
 | script | リンカスクリプトやビルド・配置制御用のスクリプトを格納するフォルダ | 〇 |  
 | configuration.xml | ピン配置・クロック・ドライバ構成を保存するFSPの設定ファイル<br>ソースコードの自動生成を行う | 〇 |  
 
-#### コンフィグレーションエディタ (configration.xml)
+#### 3.2.2 コンフィグレーションエディタ
 ソースコードの自動生成およびFSPの設定は、プロジェクト直下にある `configuration.xml` を押下することで表示される `コンフィグレーションエディタ` から行う。  
 コンフィグレーションエディタの構成を図〇に示す。  
 図〇：<!--(生成ボタン、タブの中身、タブ一覧、を示す)-->  
