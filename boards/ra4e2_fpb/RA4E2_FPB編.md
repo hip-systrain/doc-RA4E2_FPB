@@ -68,7 +68,7 @@ e² studio をインストールする手順を示す。
 ![インストールモードの選択の画面](../images/R1_e2install_03.png)  
 
 1.  `Quick Install` を押下する。  
-![インストール形式選択の画面](../images/R1_e2_e2install_04.png)  
+![インストール形式選択の画面](../images/R1_e2install_04.png)  
 
 1.  `Next>` を押下する。  
 ![インストール形式選択次への画面](../images/R1_e2install_05.png)  
@@ -116,7 +116,7 @@ Tera Term をインストールする手順を示す。
 ![言語の選択の画面](../images/R1_ttinstall_09.png)  
 
 1.  `次へ(N)` を押下する。  
-![言語の選択次への画面](../images/R1_1_ttinstall_10.png)  
+![言語の選択次への画面](../images/R1_ttinstall_10.png)  
 
 1.  `次へ(N)` を押下する。  
 ![スタートメニューフォルダーの指定画面](../images/R1_ttinstall_11.png)  
