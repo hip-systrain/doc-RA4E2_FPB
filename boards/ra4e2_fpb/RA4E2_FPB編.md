@@ -209,19 +209,19 @@
 4.   ` Timers `  >  ` Timer, General PWM(r_gpt) ` を選択することで、スレッドに GPT モジュールを追加する。  
     <img src="../images/r2_fsp_config_06.png" width=60%>
 5.   ` プロパティー ` タブにて ` General ` 内の項目を次のように設定する。
-    | 項目 | 内容 |
-    |--|--|
-    | Period | 500 |
-    | Period Unit | Miliseconds |
+        | 項目 | 内容 |
+        |--|--|
+        | Period | 500 |
+        | Period Unit | Miliseconds |
 
-    <img src="../images/r2_fsp_config_07.png" width=60%>
+        <img src="../images/r2_fsp_config_07.png" width=60%>
 6.   ` プロパティー ` タブにて ` Interrupts ` 内の項目を次のように設定する。
-    | 項目 | 内容 |
-    |--|--|
-    | Callback | timer_callback |
-    | Overflow/Crest Interrupt Priority | Priority 2 |
+        | 項目 | 内容 |
+        |--|--|
+        | Callback | timer_callback |
+        | Overflow/Crest Interrupt Priority | Priority 2 |
 
-    <img src="../images/r2_fsp_config_08.png" width=60%>
+        <img src="../images/r2_fsp_config_08.png" width=60%>
 7.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
 8.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
