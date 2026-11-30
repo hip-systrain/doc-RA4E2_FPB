@@ -59,75 +59,75 @@ e² studio をインストールする手順を示す。
 1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
 
 1. GitHubページ内の `here` から e² studio のインストーラをダウンロードする。  
-![e² studio ダウンロードの画面](../images/R1_e2_Download.png)  
+![e² studio ダウンロードの画面](../images/R1_e2install_01.png)  
 
 1. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
-![e² studio ダウンロード選択の画面](../images/R1_e2_DownLoadSelect.png)  
+![e² studio ダウンロード選択の画面](../images/R1_e2install_02.png)  
 
 1.  `Current user` を押下する。  
-![インストールモードの選択の画面](../images/R1_e2_InstallMode.png)  
+![インストールモードの選択の画面](../images/R1_e2install_03.png)  
 
 1.  `Quick Install` を押下する。  
-![インストール形式選択の画面](../images/R1_e2_SelectInstallStyle.png)  
+![インストール形式選択の画面](../images/R1_e2_e2install_04.png)  
 
 1.  `Next>` を押下する。  
-![インストール形式選択次への画面](../images/R1_e2_SelectInstallStyleNext.png)  
+![インストール形式選択次への画面](../images/R1_e2install_05.png)  
 
 1.  `Next>` を押下する。  
-![インストール条件精査の画面](../images/R1_e2_VerificatetoInstall.png)  
+![インストール条件精査の画面](../images/R1_e2install_06.png)  
 
 1.  `ソフトウェア契約の条件に同意します` を押下する。    
-![使用許諾契約書の同意の画面](../images/R1_e2_License.png)  
+![使用許諾契約書の同意の画面](../images/R1_e2install_07.png)  
 
 1.  `インストール` を押下する。  
-![インストール開始の画面](../images/R1_e2_SetupOK.png)  
-    >確認：e² studioのインストール完了が表示されればインストール成功   
-    ![インストール完了の画面](../images/R1_e2_InstallOK.png)  
+![インストール開始の画面](../images/R1_e2install_08.png)  
+    >確認：次の画面が表示されればインストール成功   
+    ![インストール完了の画面](../images/R1_e2install_09.png)  
 
 #### Tera Term
 Tera Term をインストールする手順を示す。  
 1. [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases) にアクセスする。  
 
 1. GitHubページ下部の **Assets** から `Tera Term-5.7.1-x64.exe` をダウンロードする。  
-![Tera Term ダウンロードの画面](../images/R1_tt_DownLoad.png)  
+![Tera Term ダウンロードの画面](../images/R1_ttinstall_01.png)  
 
 1. ダウンロードした `Tera Term-5.7.1-x64.exe` を起動する。  
-![Tera Term ダウンロード選択の画面](../images/R1_tt_DownLoadSelect.png)  
+![Tera Term ダウンロード選択の画面](../images/R1_ttinstall_02.png)  
 
 1.  `現在のユーザー用にインストール(M)(推奨)` を押下する。  
-![インストールモードの選択の画面](../images/R1_tt_InstallMode.png)  
+![インストールモードの選択の画面](../images/R1_ttinstall_03.png)  
 
 1.  `OK` を押下する。  
-![セットアップ言語選択の画面](../images/R1_tt_InstallMode.png)  
+![セットアップ言語選択の画面](../images/R1_ttinstall_04.png)  
 
 1.  `同意する(A)` を押下する。  
-![使用許諾契約書の画面](../images/R1_tt_License.png)  
+![使用許諾契約書の画面](../images/R1_ttinstall_05.png)  
 
 1.  `次へ(N)` を押下する。  
-![使用許諾契約書次への画面](../images/R1_tt_LicenseNext.png)  
+![使用許諾契約書次への画面](../images/R1_ttinstall_06.png)  
 
 1.  `次へ(N)` を押下する。  
-![インストール先指定の画面](../images/R1_tt_InstallLocate.png)  
+![インストール先指定の画面](../images/R1_ttinstall_07.png)  
 
 1.  `次へ(N)` を押下する。  
-![コンポーネントの選択の画面](../images/R1_tt_Component.png)  
+![コンポーネントの選択の画面](../images/R1_ttinstall_08.png)  
 
 1.  `日本語(J)` を押下する。    
-![言語の選択の画面](../images/R1_tt_Langugae.png)  
+![言語の選択の画面](../images/R1_ttinstall_09.png)  
 
 1.  `次へ(N)` を押下する。  
-![言語の選択次への画面](../images/R1_1_tt_LangugaeNext.png)  
+![言語の選択次への画面](../images/R1_1_ttinstall_10.png)  
 
-1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。  
-![スタートメニューフォルダーの指定画面](../images/R1_tt_StartMenu.png)  
+1.  `次へ(N)` を押下する。  
+![スタートメニューフォルダーの指定画面](../images/R1_ttinstall_11.png)  
 
-1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。  
-![追加タスクの選択の画面](../images/R1_tt_AddTask.png)  
+1.  `次へ(N)` を押下する。  
+![追加タスクの選択の画面](../images/R1_ttinstall_12.png)  
 
-1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。  
-![インストール準備完了の画面](../images/R1_tt_SetupOK.png)  
-    >確認：Tera Term セットアップウィザードの完了が表示されればインストール成功  
-    ![インストール完了の画面](../images/R1_tt_InstallOK.png)  
+1.  `インストール(I)`を押下する。  
+![インストール準備完了の画面](../images/R1_ttinstall_13.png)  
+    >確認：次の画像が表示されればインストール成功  
+    ![インストール完了の画面](../images/R1_ttinstall_14.png)  
 
 ### 1.2 ドライバのインストール
 [1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱された e² studio をインストールするため、本節で FSP のインストールはしない。 
@@ -140,24 +140,24 @@ e² studio を起動する手順を示す。
 1. 下記に示すパスから、 `e2studio.exe` を起動する。  
     >パス： C:\Users\\<user_name>\\AppData\\Local\\Programs\\Renesas\\RA\\e2studio_v2026-07_fsp_v6.6.0\\eclipse  
 
-    ![e² studio 選択の画面](../images/R1_e2_Play.png)  
+    ![e² studio 選択の画面](../images/R1_e2check_01.png)  
 
 1.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` を押下する。  
-![ワークスペース作成の画面](../images/R1_e2_SelectWorkSpace.png)  
+![ワークスペース作成の画面](../images/R1_e2check_02.png)  
 
 1.  `起動` を押下する。  
-![e² studio 起動の画面](../images/R1_e2_Boot.png)  
+![e² studio 起動の画面](../images/R1_e2check_03.png)  
     >確認： e² studio のウィンドウが表示されれば成功
-    ![e² studio 起動後の画面](../images/R1_1_e2_BootOK.png)  
+    ![e² studio 起動後の画面](../images/R1_e2check_04.png)  
 
 #### Tera Term の起動
 Tera Term を起動する手順を示す。  
 1. 下記に示すパスから、 `ttermpro.exe` を起動する。  
     >パス： C:\\Users\\<user_name\\AppData\\Local\\Programs\\teraterm5  
 
-    ![Tera Term 選択の画面](../images/R1_1_tt_Play.png)
+    ![Tera Term 選択の画面](../images/R1_ttcheck_01.png)  
     >確認： Tera Term のウィンドウが表示されれば成功  
-    ![Tera Term 起動後の画面](../images/R1_1_tt_BootOK.png)
+    ![Tera Term 起動後の画面](../images/R1_ttcheck_02.png)  
 
 ## 2. シリアルターミナルの使い方
 
