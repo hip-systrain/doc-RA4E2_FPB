@@ -57,10 +57,122 @@
 ---
 
 ## 1. 開発環境構築
+この章では、 FPB-RA4E2の開発に使用するツール・ドライバをインストールする。  
+
+使用するツールを次に示す。
+ - e² studio
+ - Tera Term
+
+使用するドライバを次に示す。  
+ - FSP(Flexible Software Package)  
 
 ### 1.1 ツールのインストール
+この節では、FPB-RA4E2 の開発に使用するツールである、 e² studio と Tera Term をインストールする。  
+
+#### e² studio
+e² studio をインストールする手順を示す。  
+1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
+
+1. GitHubページ内の `here` から e² studio のインストーラをダウンロードする。  
+![e² studio ダウンロードの画面](../images/R1_e2install_01.png)  
+
+1. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
+![e² studio ダウンロード選択の画面](../images/R1_e2install_02.png)  
+
+1.  `Current user` を押下する。  
+![インストールモードの選択の画面](../images/R1_e2install_03.png)  
+
+1.  `Quick Install` を押下する。  
+![インストール形式選択の画面](../images/R1_e2install_04.png)  
+
+1.  `Next>` を押下する。  
+![インストール形式選択次への画面](../images/R1_e2install_05.png)  
+
+1.  `Next>` を押下する。  
+![インストール条件精査の画面](../images/R1_e2install_06.png)  
+
+1.  `ソフトウェア契約の条件に同意します` を押下する。    
+![使用許諾契約書の同意の画面](../images/R1_e2install_07.png)  
+
+1.  `インストール` を押下する。  
+![インストール開始の画面](../images/R1_e2install_08.png)  
+    >確認：次の画面が表示されればインストール成功   
+    ![インストール完了の画面](../images/R1_e2install_09.png)  
+
+#### Tera Term
+Tera Term をインストールする手順を示す。  
+1. [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases) にアクセスする。  
+
+1. GitHubページ下部の **Assets** から `Tera Term-5.7.1-x64.exe` をダウンロードする。  
+![Tera Term ダウンロードの画面](../images/R1_ttinstall_01.png)  
+
+1. ダウンロードした `Tera Term-5.7.1-x64.exe` を起動する。  
+![Tera Term ダウンロード選択の画面](../images/R1_ttinstall_02.png)  
+
+1.  `現在のユーザー用にインストール(M)(推奨)` を押下する。  
+![インストールモードの選択の画面](../images/R1_ttinstall_03.png)  
+
+1.  `OK` を押下する。  
+![セットアップ言語選択の画面](../images/R1_ttinstall_04.png)  
+
+1.  `同意する(A)` を押下する。  
+![使用許諾契約書の画面](../images/R1_ttinstall_05.png)  
+
+1.  `次へ(N)` を押下する。  
+![使用許諾契約書次への画面](../images/R1_ttinstall_06.png)  
+
+1.  `次へ(N)` を押下する。  
+![インストール先指定の画面](../images/R1_ttinstall_07.png)  
+
+1.  `次へ(N)` を押下する。  
+![コンポーネントの選択の画面](../images/R1_ttinstall_08.png)  
+
+1.  `日本語(J)` を押下する。    
+![言語の選択の画面](../images/R1_ttinstall_09.png)  
+
+1.  `次へ(N)` を押下する。  
+![言語の選択次への画面](../images/R1_ttinstall_10.png)  
+
+1.  `次へ(N)` を押下する。  
+![スタートメニューフォルダーの指定画面](../images/R1_ttinstall_11.png)  
+
+1.  `次へ(N)` を押下する。  
+![追加タスクの選択の画面](../images/R1_ttinstall_12.png)  
+
+1.  `インストール(I)`を押下する。  
+![インストール準備完了の画面](../images/R1_ttinstall_13.png)  
+    >確認：次の画像が表示されればインストール成功  
+    ![インストール完了の画面](../images/R1_ttinstall_14.png)  
+
 ### 1.2 ドライバのインストール
+[1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱された e² studio をインストールするため、本節で FSP のインストールはしない。 
+
 ### 1.3 インストールできたことの確認
+本節では、 ツール・ドライバがインストールできたことの確認として、e² studio と Tera Term を起動する。  
+
+#### e² studio の起動
+e² studio を起動する手順を示す。
+1. 下記に示すパスから、 `e2studio.exe` を起動する。  
+    >パス： C:\Users\\<user_name>\\AppData\\Local\\Programs\\Renesas\\RA\\e2studio_v2026-07_fsp_v6.6.0\\eclipse  
+
+    ![e² studio 選択の画面](../images/R1_e2check_01.png)  
+
+1.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` を押下する。  
+![ワークスペース作成の画面](../images/R1_e2check_02.png)  
+
+1.  `起動` を押下する。  
+![e² studio 起動の画面](../images/R1_e2check_03.png)  
+    >確認： e² studio のウィンドウが表示されれば成功
+    ![e² studio 起動後の画面](../images/R1_e2check_04.png)  
+
+#### Tera Term の起動
+Tera Term を起動する手順を示す。  
+1. 下記に示すパスから、 `ttermpro.exe` を起動する。  
+    >パス： C:\\Users\\<user_name\\AppData\\Local\\Programs\\teraterm5  
+
+    ![Tera Term 選択の画面](../images/R1_ttcheck_01.png)  
+    >確認： Tera Term のウィンドウが表示されれば成功  
+    ![Tera Term 起動後の画面](../images/R1_ttcheck_02.png)  
 
 ## 2. シリアルターミナルの使い方
 
