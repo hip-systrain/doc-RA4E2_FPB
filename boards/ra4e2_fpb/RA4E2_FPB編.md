@@ -59,45 +59,42 @@
 ### 3.1 新規プロジェクトの作成
 この節では、RTOSなしの新規プロジェクトを作成する。  
 1. タスクバーから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
-![ファイル作成開始の画面](../images/R1_3_CreateProject.png)  
+![ファイル作成開始の画面](../images/R1_e2newproject_01.png)  
 
 1.  `Renesas RA C/C++ Project` を押下する。  
-![テンプレ選択の画面](..\images\R1_3_SelectProjectTemplate.png)  
+![テンプレ選択の画面](..\images\R1_e2newproject_02.png)  
 
 1.  `次へ` を押下する。  
-![テンプレ選択次への画面](..\images\R1_3_SelectProjectTemplateNext.png)  
+![テンプレ選択次への画面](..\images\R1_e2newproject_03.png)  
 
 1.  `Project name`を記入する。  
-![プロジェクト名入力の画面](..\images\R1_3_ProjectName.png)  
+![プロジェクト名入力の画面](..\images\R1_e2newproject_04.png)  
 
 1.  `次へ` を押下する。  
-![プロジェクト名入力次への画面](..\images\R1_3_ProjectNameNext.png)  
+![プロジェクト名入力次への画面](..\images\R1_e2newproject_05.png)  
 
 1.  `Device Selection` の `Board` を `FPB-RA4E2` に設定する。  
-![ボード選択の画面](..\images\R1_3_SelectBoard.png)  
+![ボード選択の画面](..\images\R1_e2newproject_06.png)  
 
 1.  `次へ` を押下する。  
-![ボード選択次への画面](..\images\R1_3_SelectBoardNext.png)  
+![ボード選択次への画面](..\images\R1_e2newproject_07.png)  
 
 1.  `次へ` を押下する。  
-![バンドル選択次への画面](..\images\R1_3_SelectSmartBundleNext.png)  
+![バンドル選択次への画面](..\images\R1_e2newproject_08.png)  
 
 1.  `次へ` を押下する。  
-![プロジェクトタイプ選択次への画面](..\images\R1_3_SelectProjectTypeNext.png)  
+![プロジェクトタイプ選択次への画面](..\images\R1_e2newproject_09.png)  
 
 1.  `次へ` を押下する。  
-![RTOS選択の画面](..\images\R1_3_SelectBuildArtifactandRtosNext.png)  
-
-1.  `次へ` を押下する。  
-![RTOS選択次への画面](..\images\R1_3_SelectBuildArtifactandRtosNext.png)  
+![RTOS選択の画面](..\images\R1_e2newproject_10.png)  
 
 1.  `Bare Metal - minimal` を選択する。  
-![Minimal選択の画面](..\images\R1_3_SelectMinimal.png)  
+![Minimal選択の画面](..\images\R1_e2newproject_11.png)  
 
 1.  `終了` を押下する。  
-![プロジェクト作成設定完了の画面](..\images\R1_3_ProjectTempEnd.png)  
+![プロジェクト作成設定完了の画面](..\images\R1_e2newproject_12.png)  
     >確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
-    ![プロジェクト作成後の画面](..\images\R1_3_CreateProjectAfter.png)  
+    ![プロジェクト作成後の画面](..\images\R1_e2newproject_13.png)  
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
 この節ではプロジェクトの構成とフォルダ・ファイルの役割について記載する。  
@@ -118,7 +115,7 @@
 ソースコードの自動生成およびFSPの設定は、プロジェクト直下にある `configuration.xml` を押下することで表示される `コンフィグレーションエディタ` から行う。  
 コンフィグレーションエディタの構成を図〇に示す。  
 図〇：<!--(生成ボタン、タブの中身、タブ一覧、を示す)-->  
-![コンフィグレーションエディタ構成の画面](..\images\R1_3_RefConfig.png)   
+![コンフィグレーションエディタ構成の画面](..\images\R1_e2config.png)   
 ①：押下することでソースコードが自動生成される  
 ②：FSPの設定を行う  
 ③：FSPの設定するタブを切り替える  
