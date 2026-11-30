@@ -48,8 +48,8 @@
 | 用語 | 概要 |
 | :- | :- |
 | マイコン | CPUやメモリ、入出力を1つにまとめた小型コンピュータ |
-| FPB-RA4E2 | ルネサス エレクトロニクスが開発した32ビットマイクロコントローラ（RA4シリーズ）のエントリー向け製品グループ |
-| MCU | CPU・メモリ・入出力機能などを1つのチップにまとめた小型の半導体 |
+| FPB-RA4E2 | ルネサス エレクトロニクスが開発した RA4E2(32ビットマイクロコントローラ) を搭載した FPB |
+| FPB(Fast Prototyping Board) | プロトタイピング用ボード<br>ルネサス エレクトロニクスなどのマイコンを手軽に試すことができる |
 | FSP(Flexible Software Package) | ルネサス製マイコン・マイクロプロセッサを用いた組み込みシステム開発向けのソフトウェアパッケージ |
 | e² studio | ルネサス エレクトロニクス社提供のルネサスマイコン用統合開発環境(IDE) |
 | Tera Term | Windows向けの無料・オープンソースのターミナルエミュレータ |
@@ -70,7 +70,7 @@
 この節では、FPB-RA4E2 の開発に使用するツールである、 e² studio と Tera Term をインストールする。  
 
 #### 1.1.1 e² studio
-e² studio をインストールする手順を示す。  
+この項では e² studio をインストールする手順を示す。  
 1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
 
 1. GitHubページ内の `here` から e² studio のインストーラをダウンロードする。  
@@ -79,10 +79,10 @@ e² studio をインストールする手順を示す。
 1. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
 <img alt="e² studio ダウンロード選択の画面" src="../images/R1_e2install_02.png" width=60%>  
 
-1.  `Current user` を押下する。  
+1.  `Current user` を選択する。  
 <img alt="インストールモードの選択の画面" src="../images/R1_e2install_03.png" width=60%>  
 
-1.  `Quick Install` を押下する。  
+1.  `Quick Install` を選択する。  
 <img alt="インストール形式選択の画面" src="../images/R1_e2install_04.png" width=60%>  
 
 1.  `Next>` を押下する。  
@@ -91,7 +91,7 @@ e² studio をインストールする手順を示す。
 1.  `Next>` を押下する。  
 <img alt="インストール条件精査の画面" src="../images/R1_e2install_06.png" width=60%>  
 
-1.  `ソフトウェア契約の条件に同意します` を押下する。    
+1.  `ソフトウェア契約の条件に同意します` にチェックを入れる。    
 <img alt="使用許諾契約書の同意の画面" src="../images/R1_e2install_07.png" width=60%>  
 
 1.  `インストール` を押下する。  
@@ -100,7 +100,7 @@ e² studio をインストールする手順を示す。
     <img alt="インストール完了の画面" src="../images/R1_e2install_09.png" width=60%>  
 
 #### 1.1.2 Tera Term
-Tera Term をインストールする手順を示す。  
+この項では Tera Term をインストールする手順を示す。  
 1. [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases) にアクセスする。  
 
 1. GitHubページ下部の **Assets** から `Tera Term-5.7.1-x64.exe` をダウンロードする。  
@@ -109,7 +109,7 @@ Tera Term をインストールする手順を示す。
 1. ダウンロードした `Tera Term-5.7.1-x64.exe` を起動する。  
 <img alt="Tera Term ダウンロード選択の画面" src="../images/R1_ttinstall_02.png" width=60%>  
 
-1.  `現在のユーザー用にインストール(M)(推奨)` を押下する。  
+1.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
 <img alt="インストールモードの選択の画面" src="../images/R1_ttinstall_03.png" width=60%>  
 
 1.  `OK` を押下する。  
@@ -127,7 +127,7 @@ Tera Term をインストールする手順を示す。
 1.  `次へ(N)` を押下する。  
 <img alt="コンポーネントの選択の画面" src="../images/R1_ttinstall_08.png" width=60%>  
 
-1.  `日本語(J)` を押下する。    
+1.  `日本語(J)` を選択する。    
 <img alt="言語の選択の画面" src="../images/R1_ttinstall_09.png" width=60%>  
 
 1.  `次へ(N)` を押下する。  
@@ -151,13 +151,13 @@ Tera Term をインストールする手順を示す。
 本節では、 ツール・ドライバがインストールできたことの確認として、e² studio と Tera Term を起動する。  
 
 #### 1.3.1 e² studio の起動
-e² studio を起動する手順を示す。
+この項では e² studio を起動する手順を示す。
 1. 下記に示すパスから、 `e2studio.exe` を起動する。  
     >パス： C:\Users\\<user_name>\\AppData\\Local\\Programs\\Renesas\\RA\\e2studio_v2026-07_fsp_v6.6.0\\eclipse  
 
     <img alt="e² studio 選択の画面" src="../images/R1_e2check_01.png" width=60%>  
 
-1.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` を押下する。  
+1.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
 <img alt="ワークスペース作成の画面" src="../images/R1_e2check_02.png" width=60%>  
 
 1.  `起動` を押下する。  
@@ -166,7 +166,7 @@ e² studio を起動する手順を示す。
     <img alt="e² studio 起動後の画面" src="../images/R1_e2check_04.png" width=60%>  
 
 #### 1.3.2 Tera Term の起動
-Tera Term を起動する手順を示す。  
+この項では Tera Term を起動する手順を示す。  
 1. 下記に示すパスから、 `ttermpro.exe` を起動する。  
     >パス： C:\\Users\\<user_name\\AppData\\Local\\Programs\\teraterm5  
 
@@ -185,16 +185,16 @@ Tera Term を起動する手順を示す。
 
 ### 3.1 新規プロジェクトの作成
 この節では、RTOSなしの新規プロジェクトを作成する。  
-1. タスクバーから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
+1. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
 <img alt="ファイル作成開始の画面" src="../images/R1_e2newproject_01.png" width=60%>  
 
-1.  `Renesas RA C/C++ Project` を押下する。  
+1.  `Renesas RA C/C++ Project` を選択する。  
 <img alt="テンプレ選択の画面" src="../images/R1_e2newproject_02.png" width=60%>  
 
 1.  `次へ` を押下する。  
 <img alt="テンプレ選択次への画面" src="../images/R1_e2newproject_03.png" width=60%>  
 
-1.  `Project name`を記入する。  
+1.  `Project name` を記入する。  
 <img alt="プロジェクト名入力の画面" src="../images/R1_e2newproject_04.png" width=60%>  
 
 1.  `次へ` を押下する。  
@@ -228,7 +228,7 @@ Tera Term を起動する手順を示す。
 また、 e² studio にはソースコードの自動生成、 FSP の設定を行う機能として **コンフィグレーションエディタ** があり、コンフィグレーションエディタの構成についてもこの節に記載する。  
 
 #### 3.2.1 プロジェクト構成
-この項ではプロジェクト
+この項ではプロジェクトの構成、およびフォルダ・ファイルの役割について記載する。  
 プロジェクト直下のフォルダとファイルの概要、およびユーザーによる編集の可・不可を表〇に示す。  
 **表〇：**  
 | フォルダ / ファイル名 | 概要 | ユーザーによる編集 |
@@ -242,7 +242,8 @@ Tera Term を起動する手順を示す。
 | configuration.xml | ピン配置・クロック・ドライバ構成を保存するFSPの設定ファイル<br>ソースコードの自動生成を行う | 〇 |  
 
 #### 3.2.2 コンフィグレーションエディタ
-ソースコードの自動生成およびFSPの設定は、プロジェクト直下にある `configuration.xml` を押下することで表示される `コンフィグレーションエディタ` から行う。  
+この項ではコンフィグレーションエディタの概要と画面構成について記載する。  
+ソースコードの自動生成およびFSPの設定は、プロジェクト直下にある `configuration.xml` を開くことで表示される `コンフィグレーションエディタ` から行う。  
 コンフィグレーションエディタの構成を図〇に示す。  
 図〇：<!--(生成ボタン、タブの中身、タブ一覧、を示す)-->  
 <img alt="コンフィグレーションエディタ構成の画面" src="../images/R1_e2config.png" width=60%>   
@@ -257,11 +258,11 @@ Tera Term を起動する手順を示す。
 | Summary | プロジェクトの概要が記載されている |
 | BSP | FSPのバージョン、ボード、デバイスの設定を変更する |
 | Clocks | アプリケーションの初期クロックの設定を変更する |
-| Pins | プロジェクトの端子構成の設定を変更する |
-| Interrupts | 割り込みのイベントをせっていする |
+| Pins | 端子構成の設定を変更する |
+| Interrupts | 割り込みのイベントの設定を変更する |
 | Event Links | イベントリンクコントローラ(ELC)の設定を変更する |
-| Stacks | モジュールおよびモジュール間の設定を変更する |
-| Components | モジュールを追加・削除する |
+| Stacks | スレッド内へのモジュールの追加、スレッドやモジュールの設定を変更する |
+| Components | Stacks で追加したドライバに必要なモジュール以外のモジュールを追加・削除する |
 
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
