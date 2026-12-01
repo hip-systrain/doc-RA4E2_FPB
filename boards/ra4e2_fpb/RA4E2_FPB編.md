@@ -70,33 +70,36 @@
 この節では、FPB-RA4E2 の開発に使用するツールである、 e² studio と Tera Term をインストールする。  
 
 #### 1.1.1 e² studio
-この項では e² studio をインストールする手順を示す。  
+この項では e² studio(v.6.6.0) をインストールする手順を示す。  
 1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
 
-1. GitHubページ内の `here` から e² studio のインストーラをダウンロードする。  
+2. GitHubページ内の `here` から e² studio の Windows用 インストーラ (setup_fsp_v6_6_0_e2s_v2026-07.exe) をダウンロードする。  
 <img alt="e² studio ダウンロードの画面" src="../images/r1_e2install_01.png" width=60%>  
 
-1. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
+3. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
 <img alt="e² studio ダウンロード選択の画面" src="../images/r1_e2install_02.png" width=60%>  
 
-1.  `Current user` を選択する。  
+4.  `Current user` を選択する。  
 <img alt="インストールモードの選択の画面" src="../images/r1_e2install_03.png" width=60%>  
 
-1.  `Quick Install` を選択する。  
+5.  `Quick Install` を選択する。  
 <img alt="インストール形式選択の画面" src="../images/r1_e2install_04.png" width=60%>  
 
-1.  `Next>` を押下する。  
+6.  `Next>` を押下する。  
 <img alt="インストール形式選択次への画面" src="../images/r1_e2install_05.png" width=60%>  
 
-1.  `Next>` を押下する。  
+7.  `Next>` を押下する。  
 <img alt="インストール条件精査の画面" src="../images/r1_e2install_06.png" width=60%>  
 
-1.  `ソフトウェア契約の条件に同意します` にチェックを入れる。    
+8.  `ソフトウェア契約の条件に同意します` にチェックを入れる。    
 <img alt="使用許諾契約書の同意の画面" src="../images/r1_e2install_07.png" width=60%>  
 
-1.  `インストール` を押下する。  
+9.  `インストール` を押下する。  
 <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
-    >確認：次の画面が表示されればインストール成功   
+
+10. 「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、 PC ログイン時のユーザー名とパスワードを入力し続行する。
+
+    >確認：入力後次の画面が表示されればインストール成功   
     <img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
 
 #### 1.1.2 Tera Term
@@ -158,14 +161,15 @@
 1.  `ビュー:` から `一覧` を選択する。  
 <img alt="アプリの一覧を表示するの画面" src="../images/r1_e2boot_02.png" width=60%>  
 
-1.  `Renesas RA v.6.6.0 e2 studio` を起動する。  
+1. `すべて` の欄から `Renesas RA v.6.6.0 e2 studio` を起動する。  
 <img alt="e² studio 選択の画面" src="../images/r1_e2boot_03.png" width=60%>  
 
 1.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
 <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=60%>  
 
 1.  `起動` を押下する。  
-<img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>  
+<img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>   
+
     >確認： e² studio のウィンドウが表示されれば成功  
     <img alt="e² studio 起動後の画面" src="../images/r1_e2bootcheck_01.png" width=60%>  
 
@@ -175,6 +179,7 @@
     <img alt="Tera Term 選択の画面" src="../images/r1_ttboot_01.png" width=60%>  
 
     >確認： Tera Term のウィンドウが表示されれば成功  
+    >注意： `OK` の押下後、ブラウザが開かれるが正常な動作
     <img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
