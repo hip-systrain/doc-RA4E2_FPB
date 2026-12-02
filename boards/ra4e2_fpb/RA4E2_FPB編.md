@@ -278,17 +278,21 @@ Tera Term を起動する手順を示す。
     <img src="../images/r2_cording_01.png" width=60%>
 5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
-    bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
-
-    while(1)
+    void hal_entry(void)
     {
-        // LED1のON,OFFを反転する
-        led_state ^= 1;
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+        bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
 
-        // 500ms待機する
-        R_BSP_SoftwareDelay(500, BSP_DELAY_UNITS_MILLISECONDS);
-    }
+        while(1)
+        {
+            // LED1のON,OFFを反転する
+            led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+
+            // 500ms待機する
+            R_BSP_SoftwareDelay(500, BSP_DELAY_UNITS_MILLISECONDS);
+        }
+
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
 6.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
@@ -314,20 +318,24 @@ Tera Term を起動する手順を示す。
     <img src="../images/r2_cording_01.png" width=60%>
 5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
-    bsp_io_level_t sw_level;
-    bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
-
-    while(1)
+    void hal_entry(void)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        bsp_io_level_t sw_level;
+        bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
 
-        // SW1が押下されているときにled_stateを点灯状態にする。
-        led_state = (sw_level == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+        while(1)
+        {
+            // SW1のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
 
-        // LED1の状態を更新する
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
-    }
+            // SW1が押下されているときにled_stateを点灯状態にする。
+            led_state = (sw_level == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+
+            // LED1の状態を更新する
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+        }
+
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
 6.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
@@ -362,31 +370,35 @@ Tera Term を起動する手順を示す。
     ```
 8.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
-    bsp_io_level_t sw_level;
-    bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
-    uint16_t sw1_press_count = 0;
-    char sw1_press_count_str[8];
-    
-    R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
-
-    while(1)
+    void hal_entry(void)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        bsp_io_level_t sw_level;
+        bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
+        uint16_t sw1_press_count = 0;
+        char sw1_press_count_str[8];
 
-        // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
-        if (sw_level == BSP_IO_LEVEL_LOW)
+        R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
+
+        while(1)
         {
-            if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+            // SW1のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+
+            // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
+            if (sw_level == BSP_IO_LEVEL_LOW)
             {
-                snprintf(sw1_press_count_str, sizeof(sw1_press_count_str), "%d\r\n", ++sw1_press_count);
-                R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+                {
+                    snprintf(sw1_press_count_str, sizeof(sw1_press_count_str), "%d\r\n", ++sw1_press_count);
+                    R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                }
             }
+
+            // SW1のピン状態を直前の状態として保存
+            previous_sw1_level = sw_level;
         }
 
-        // SW1のピン状態を直前の状態として保存
-        previous_sw1_level = sw_level;
-    }
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
 9.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
@@ -429,7 +441,7 @@ Tera Term を起動する手順を示す。
     <img src="../images/r2_fsp_config_03.png" width=60%>
 8.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
     <img src="../images/r2_cording_01.png" width=60%>
-9.  エディターにて ` hal_entry.c ` ファイルに次のコードを記入することで、 ` timer_callback ` 関数を定義する。
+9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。
     ```c
     void timer_callback(timer_callback_args_t * p_args)
     {
@@ -444,22 +456,31 @@ Tera Term を起動する手順を示す。
 
         return;
     }
-    ```
-10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
-    ```c
-    // GPTを起動する
-    R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
-    R_GPT_Start(&g_timer0_ctrl);
 
-    while(1);
+    /*******************************************************************************************************************//**
+     * main() is generated by the RA Configuration editor and is used to generate threads if an RTOS is used.  This function
+     * is called by main() when no RTOS is used.
+     **********************************************************************************************************************/
     ```
-11.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+10.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+    ```c
+    void hal_entry(void)
+    {
+        // GPTを起動する
+        R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
+        R_GPT_Start(&g_timer0_ctrl);
+
+        while(1);
+
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
+    ```
+11.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-12.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+12.   上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
     <img src="../images/r2_write_and_debug_01.png" width=60%>
-13.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+13.   デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img src="../images/r2_write_and_debug_02.png" width=60%>
-14.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
+14.   デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
 > 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
@@ -512,55 +533,67 @@ Tera Term を起動する手順を示す。
 13. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
 14. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
+    #include "sw_thread.h"
     #include <stdio.h>
     ```
 15. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    bsp_io_level_t sw_level;
-    bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
-    uint16_t sw1_press_count = 0;
-    char sw1_press_count_str [8];
-
-    R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
-
-    while(1)
+    /* SW Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void sw_thread_entry(void *pvParameters)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
-        if (sw_level == BSP_IO_LEVEL_LOW)
+        bsp_io_level_t sw_level;
+        bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
+        uint16_t sw1_press_count = 0;
+        char sw1_press_count_str [8];
+
+        R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
+
+        while(1)
         {
-            if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+            // SW1のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+
+            // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
+            if (sw_level == BSP_IO_LEVEL_LOW)
             {
-                snprintf(sw1_press_count_str,sizeof(sw1_press_count_str),"%d\r\n",++sw1_press_count);
-                R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+                {
+                    snprintf(sw1_press_count_str, sizeof(sw1_press_count_str), "%d\r\n", ++sw1_press_count);
+                    R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                }
             }
+
+            // SW1のピン状態を直前の状態として保存
+            previous_sw1_level = sw_level;
+
+            // 10msタスクを待ち状態にする
+            vTaskDelay(pdMS_TO_TICKS(10));
         }
-
-        // SW1のピン状態を直前の状態として保存
-        previous_sw1_level = sw_level;
-
-        // 10msタスクを待ち状態にする
-        vTaskDelay(pdMS_TO_TICKS(10));
     }
     ```
 16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
 17. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
-
-    while (1)
+    /* LED Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void led_thread_entry(void *pvParameters)
     {
-        // LEDのON,OFFを切り替える
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state ^= 1);
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // 500msタスクを待ち状態にする
-        vTaskDelay (pdMS_TO_TICKS(500));
+        bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
+
+        while (1)
+        {
+            // LEDのON,OFFを切り替える
+            led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+
+            // 500msタスクを待ち状態にする
+            vTaskDelay (pdMS_TO_TICKS(500));
+        }
     }
     ```
 18.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
@@ -619,60 +652,71 @@ Tera Term を起動する手順を示す。
 13.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
 14. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    bsp_io_level_t sw_level;
-    bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
-    uint8_t blink_mode = 0;
-
-    while (1)
+    /* SW Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void sw_thread_entry(void *pvParameters)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときに点滅モードを切り替える
-        if (sw_level == BSP_IO_LEVEL_LOW)
+        bsp_io_level_t sw_level;
+        bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
+        uint8_t blink_mode = 0;
+
+        while (1)
         {
-            if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+            // SW1のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+
+            // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときに点滅モードを切り替える
+            if (sw_level == BSP_IO_LEVEL_LOW)
             {
-                blink_mode ^= 1;
+                if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+                {
+                    blink_mode = (blink_mode == 0 ? 1 : 0);
+                }
             }
+
+            // キューに点滅モード状態を渡す
+            xQueueOverwrite(g_blink_mode_queue, &blink_mode);
+
+            // SW1のピン状態を直前の状態として保存
+            previous_sw1_level = sw_level;
+
+            // 10msタスクを待ち状態にする
+            vTaskDelay (pdMS_TO_TICKS(10));
         }
-
-        // キューに点滅モード状態を渡す
-        xQueueOverwrite(g_blink_mode_queue, &blink_mode);
-
-        // SW1のピン状態を直前の状態として保存
-        previous_sw1_level = sw_level;
-
-        // 10msタスクを待ち状態にする
-        vTaskDelay (pdMS_TO_TICKS(10));
     }
     ```
 15.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
 16. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数内に次のコードを記入する。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    uint8_t led_state = BSP_IO_LEVEL_LOW;
-    uint8_t blink_mode = 0;
-    uint16_t wait_time = 50;
-    uint16_t loop_count = wait_time;
-
-    while (1)
+    /* LED Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void led_thread_entry(void *pvParameters)
     {
-        // キューから取得した点滅モード状態によってwait_timeを変更する
-        if (xQueueReceive(g_blink_mode_queue, &blink_mode, portMAX_DELAY)
-            == pdPASS)
-        {
-            wait_time = (blink_mode == 1 ? 10 : 50);
-        }
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // loop_countが0になるたびにLEDのON,OFFを切り替える
-        if (--loop_count <= 0)
+        uint8_t led_state = BSP_IO_LEVEL_LOW;
+        uint8_t blink_mode = 0;
+        uint16_t wait_time = 50;
+        uint16_t loop_count = wait_time;
+
+        while (1)
         {
-            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state ^= 1);
-            loop_count = wait_time;
+            // キューから取得した点滅モード状態によってwait_timeを変更する
+            if (xQueueReceive(g_blink_mode_queue, &blink_mode, portMAX_DELAY)
+                == pdPASS)
+            {
+                wait_time = (blink_mode == 1 ? 10 : 50);
+            }
+
+            // loop_countが0になるたびにLEDのON,OFFを切り替える
+            if (--loop_count <= 0)
+            {
+                led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+                R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+                loop_count = wait_time;
+            }
         }
     }
     ```
