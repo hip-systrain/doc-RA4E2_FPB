@@ -72,79 +72,56 @@
 #### 1.1.1 e² studio
 この項では e² studio(v.6.6.0) をインストールする手順を示す。  
 1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
-
 2. GitHubページ内の `here` から e² studio の Windows用 インストーラ (setup_fsp_v6_6_0_e2s_v2026-07.exe) をダウンロードする。  
-<img alt="e² studio ダウンロードの画面" src="../images/r1_e2install_01.png" width=60%>  
-
+    <img alt="e² studio ダウンロードの画面" src="../images/r1_e2install_01.png" width=60%>  
 3. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
-<img alt="e² studio ダウンロード選択の画面" src="../images/r1_e2install_02.png" width=60%>  
-
+    <img alt="e² studio ダウンロード選択の画面" src="../images/r1_e2install_02.png" width=60%>  
 4.  `Current user` を選択する。  
-<img alt="インストールモードの選択の画面" src="../images/r1_e2install_03.png" width=60%>  
-
+    <img alt="インストールモードの選択の画面" src="../images/r1_e2install_03.png" width=60%>  
 5.  `Quick Install` を選択する。  
-<img alt="インストール形式選択の画面" src="../images/r1_e2install_04.png" width=60%>  
-
+    <img alt="インストール形式選択の画面" src="../images/r1_e2install_04.png" width=60%>  
 6.  `Next>` を押下する。  
-<img alt="インストール形式選択次への画面" src="../images/r1_e2install_05.png" width=60%>  
-
+    <img alt="インストール形式選択次への画面" src="../images/r1_e2install_05.png" width=60%>  
 7.  `Next>` を押下する。  
-<img alt="インストール条件精査の画面" src="../images/r1_e2install_06.png" width=60%>  
-
+    <img alt="インストール条件精査の画面" src="../images/r1_e2install_06.png" width=60%>  
 8.  `ソフトウェア契約の条件に同意します` にチェックを入れる。    
-<img alt="使用許諾契約書の同意の画面" src="../images/r1_e2install_07.png" width=60%>  
-
+    <img alt="使用許諾契約書の同意の画面" src="../images/r1_e2install_07.png" width=60%>  
 9.  `インストール` を押下する。  
-<img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
-
+    <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
 10. 「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、 PC ログイン時のユーザー名とパスワードを入力し続行する。
-
     >確認：入力後次の画面が表示されればインストール成功  
-    >　　　( `OK` の押下後、自動でブラウザが開かれるが問題ない)  
+    >注意： `OK` の押下後、自動でブラウザが開かれる。赤枠部分のチェックを外すとブラウザが開かれなくなる。なお、これによる動作の不具合などはない。  
     <img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
 
 #### 1.1.2 Tera Term
 この項では Tera Term をインストールする手順を示す。  
 1. [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases) にアクセスする。  
-
 2. GitHubページ下部の **Assets** から `Tera Term-5.7.1-x64.exe` をダウンロードする。  
-<img alt="Tera Term ダウンロードの画面" src="../images/r1_ttinstall_01.png" width=60%>  
-
+    <img alt="Tera Term ダウンロードの画面" src="../images/r1_ttinstall_01.png" width=60%>  
 3. ダウンロードした `Tera Term-5.7.1-x64.exe` を起動する。  
-<img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
-
+    <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
 4.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
-<img alt="インストールモードの選択の画面" src="../images/r1_ttinstall_03.png" width=60%>  
-
+    <img alt="インストールモードの選択の画面" src="../images/r1_ttinstall_03.png" width=60%>  
 5.  `OK` を押下する。  
-<img alt="セットアップ言語選択の画面" src="../images/r1_ttinstall_04.png" width=60%>  
-
+    <img alt="セットアップ言語選択の画面" src="../images/r1_ttinstall_04.png" width=60%>  
 6.  `同意する(A)` を押下する。  
-<img alt="使用許諾契約書の画面" src="../images/r1_ttinstall_05.png" width=60%>  
-
+    <img alt="使用許諾契約書の画面" src="../images/r1_ttinstall_05.png" width=60%>  
 7.  `次へ(N)` を押下する。  
-<img alt="使用許諾契約書次への画面" src="../images/r1_ttinstall_06.png" width=60%>  
-
+    <img alt="使用許諾契約書次への画面" src="../images/r1_ttinstall_06.png" width=60%>  
 8.  `次へ(N)` を押下する。  
-<img alt="インストール先指定の画面" src="../images/r1_ttinstall_07.png" width=60%>  
-
+    <img alt="インストール先指定の画面" src="../images/r1_ttinstall_07.png" width=60%>  
 9.  `次へ(N)` を押下する。  
-<img alt="コンポーネントの選択の画面" src="../images/r1_ttinstall_08.png" width=60%>  
-
+    <img alt="コンポーネントの選択の画面" src="../images/r1_ttinstall_08.png" width=60%>  
 10.  `日本語(J)` を選択する。    
-<img alt="言語の選択の画面" src="../images/r1_ttinstall_09.png" width=60%>  
-
+    <img alt="言語の選択の画面" src="../images/r1_ttinstall_09.png" width=60%>  
 11.  `次へ(N)` を押下する。  
-<img alt="言語の選択次への画面" src="../images/r1_ttinstall_10.png" width=60%>  
-
+    <img alt="言語の選択次への画面" src="../images/r1_ttinstall_10.png" width=60%>  
 12.  `次へ(N)` を押下する。  
-<img alt="スタートメニューフォルダーの指定画面" src="../images/r1_ttinstall_11.png" width=60%>  
-
+    <img alt="スタートメニューフォルダーの指定画面" src="../images/r1_ttinstall_11.png" width=60%>  
 13.  `次へ(N)` を押下する。  
-<img alt="追加タスクの選択の画面" src="../images/r1_ttinstall_12.png" width=60%>  
-
+    <img alt="追加タスクの選択の画面" src="../images/r1_ttinstall_12.png" width=60%>  
 14.  `インストール(I)`を押下する。  
-<img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
+    <img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
     >確認：次の画像が表示されればインストール成功  
     <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
 
@@ -157,20 +134,15 @@
 #### 1.3.1 e² studio の起動
 この項では e² studio を起動する手順を示す。
 1. スタート画面を開く。  
-<img alt="スタート画面を開くの画面" src="../images/r1_e2boot_01.png" width=60%>  
-
+    <img alt="スタート画面を開くの画面" src="../images/r1_e2boot_01.png" width=60%>  
 2.  `ビュー:` から `一覧` を選択する。  
-<img alt="アプリの一覧を表示するの画面" src="../images/r1_e2boot_02.png" width=60%>  
-
+    <img alt="アプリの一覧を表示するの画面" src="../images/r1_e2boot_02.png" width=60%>  
 3. `すべて` の欄から `Renesas RA v.6.6.0 e2 studio` を起動する。  
-<img alt="e² studio 選択の画面" src="../images/r1_e2boot_03.png" width=60%>  
-
+    <img alt="e² studio 選択の画面" src="../images/r1_e2boot_03.png" width=60%>  
 4.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
-<img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=60%>  
-
+    <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=60%>  
 5.  `起動` を押下する。  
-<img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>   
-
+    <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>   
     >確認： e² studio のウィンドウが表示されれば成功  
     <img alt="e² studio 起動後の画面" src="../images/r1_e2bootcheck_01.png" width=60%>  
 
@@ -178,7 +150,6 @@
 この項では Tera Term を起動する手順を示す。  
 1. デスクトップから `Tera Term 5` を起動する。  
     <img alt="Tera Term 選択の画面" src="../images/r1_ttboot_01.png" width=60%>  
-
     >確認： Tera Term のウィンドウが表示されれば成功  
     <img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
 
@@ -194,40 +165,30 @@
 ### 3.1 新規プロジェクトの作成
 この節では、RTOSなしの新規プロジェクトを作成する。  
 1. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
-<img alt="ファイル作成開始の画面" src="../images/r1_e2newproject_01.png" width=60%>  
-
+    <img alt="ファイル作成開始の画面" src="../images/r1_e2newproject_01.png" width=60%>  
 2.  `Renesas RA C/C++ Project` を選択する。  
-<img alt="テンプレ選択の画面" src="../images/r1_e2newproject_02.png" width=60%>  
-
+    <img alt="テンプレ選択の画面" src="../images/r1_e2newproject_02.png" width=60%>  
 3.  `次へ` を押下する。  
-<img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=60%>  
-
+    <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=60%>  
 4.  `Project name` を記入する。  
-<img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=60%>  
-
+    >注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。
+    <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=60%>  
 5.  `次へ` を押下する。  
-<img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
-
+    <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
 6.  `Device Selection` の `Board` を `FPB-RA4E2` に設定する。  
-<img alt="ボード選択の画面" src="../images/r1_e2newproject_06.png" width=60%>  
-
+    <img alt="ボード選択の画面" src="../images/r1_e2newproject_06.png" width=60%>  
 7.  `次へ` を押下する。  
-<img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=60%>  
-
+    <img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=60%>  
 8.  `次へ` を押下する。  
-<img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=60%>  
-
+    <img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=60%>  
 9.  `次へ` を押下する。  
-<img alt="プロジェクトタイプ選択次への画面" src="../images/r1_e2newproject_09.png" width=60%>  
-
+    <img alt="プロジェクトタイプ選択次への画面" src="../images/r1_e2newproject_09.png" width=60%>  
 10.  `次へ` を押下する。  
-<img alt="RTOS選択の画面" src="../images/r1_e2newproject_10.png" width=60%>  
-
+    <img alt="RTOS選択の画面" src="../images/r1_e2newproject_10.png" width=60%>  
 11.  `Bare Metal - minimal` を選択する。  
-<img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
-
+    <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
 12.  `終了` を押下する。  
-<img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
+    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
     >確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
     <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
