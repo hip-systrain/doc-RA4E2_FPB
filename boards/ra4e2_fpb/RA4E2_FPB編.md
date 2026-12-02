@@ -207,7 +207,7 @@ Tera Term を設定する手順を示す。
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_03.png" width=30%>  
 5.  `設定(S)` > `シリアルポート(E)...` を押下する。  
     <img alt="設定欄を開くの画面" src="..\images\r1_ttsetserial_04.png" width=50%>  
-6.  `スピード(E)` の数値を `115200` に設定する。  
+6.  `スピード(E)` を `115200` に設定する。  
     <img alt="数値変更の画面" src="..\images\r1_ttsetserial_05.png" width=50%>  
 7.  `OK` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_ttsetserial_06.png" width=50%>  
@@ -218,22 +218,36 @@ Tera Term を設定する手順を示す。
 動作確認の手順を示す。  
 
 1.  GitHub から `test_uart.zip` をダウンロードする。  
+    <img alt="" src="..\images\r1_testuart_01.png" width=50%>  
 2.  e² studio を起動する。  
 3. メニューの `ファイル(F)` > `インポート(I)` を押下。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_02.png" width=50%>  
 4.  `一般` > `既存プロジェクトをワークスペースへ` を選択する。  
-5.   `次へ` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_03.png" width=30%>  
+5.   `次へ(N)` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_04.png" width=30%>  
 6.   `アーカイブ・ファイルの選択` を選択する。  
-7.   `参照` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_05.png" width=30%>  
+7.   `参照(R)` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_06.png" width=30%>  
 8.  ダウンロードフォルダ内の `test.zip` を選択する。  
-9.   `開く` を押下する。  
-10.  `test_uart` にチェックを入れる。  
-11.  `終了` を押下する。  
-12. プロジェクト・エクスプローラーから `test_uert` を選択する。  
-13. メニューの `プロジェクト(P)` > `プロジェクトのビルド(B)` を押下する。  
-14. メニューの `実行(R)` > `デバッグの構成(B)...` を押下する。  
-15.  `Renesas GDB Hardware Debugging` > `test_uart Debug_Flat` を選択する。  
-16.  `デバッグ(D)` を押下する。  
-    > 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_07.png" width=50%>  
+9.   `開く(O)` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_08.png" width=50%>  
+10.  `終了(F)` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
+11. プロジェクト・エクスプローラーから `test_uert` を選択する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_10.png" width=50%>  
+12. メニューの `プロジェクト(P)` > `プロジェクトのビルド(B)` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_11.png" width=50%>  
+13. メニューの `実行(R)` > `デバッグの構成(B)...` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_12.png" width=50%>  
+14.  `Renesas GDB Hardware Debugging` > `test_uart Debug_Flat` を選択する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_13.png" width=50%>  
+15.  `デバッグ(D)` を押下する。  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuart_14.png" width=50%>  
+        > 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
+        <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
 ## 3. プロジェクト作成
 この章では、e² studio にて新規にFPB-RA4E2用のプロジェクトを作成する手順と、プロジェクトの構成について記載する。  
