@@ -122,7 +122,7 @@
     <img alt="追加タスクの選択の画面" src="../images/r1_ttinstall_12.png" width=60%>  
 14.  `インストール(I)`を押下する。  
     <img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
-    >確認：次の画像が表示されればインストール成功  
+        >確認：次の画像が表示されればインストール成功  
     <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
 
 ### 1.2 ドライバのインストール
@@ -171,7 +171,7 @@
 3.  `次へ` を押下する。  
     <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=60%>  
 4.  `Project name` を記入する。  
-    >注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。
+    >注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。  
     <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=60%>  
 5.  `次へ` を押下する。  
     <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
@@ -189,7 +189,7 @@
     <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
 12.  `終了` を押下する。  
     <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
-    >確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
+        >確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
     <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
