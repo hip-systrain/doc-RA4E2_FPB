@@ -89,8 +89,8 @@
 9.  `インストール` を押下する。  
     <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
 10. 「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、 PC ログイン時のユーザー名とパスワードを入力し続行する。
-    >確認：入力後次の画面が表示されればインストール成功  
-    >注意： `OK` の押下後、自動でブラウザが開かれる。赤枠部分のチェックを外すとブラウザが開かれなくなる。なお、これによる動作の不具合などはない。  
+    > 確認：入力後次の画面が表示されればインストール成功  
+    > 注意： `OK` の押下後、自動でブラウザが開かれる。赤枠部分のチェックを外すとブラウザが開かれなくなる。なお、これによる動作の不具合などはない。  
     <img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
 
 #### 1.1.2 Tera Term
@@ -143,14 +143,14 @@
     <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=60%>  
 5.  `起動` を押下する。  
     <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>   
-    >確認： e² studio のウィンドウが表示されれば成功  
+    > 確認： e² studio のウィンドウが表示されれば成功  
     <img alt="e² studio 起動後の画面" src="../images/r1_e2bootcheck_01.png" width=60%>  
 
 #### 1.3.2 Tera Term の起動
 この項では Tera Term を起動する手順を示す。  
 1. デスクトップから `Tera Term 5` を起動する。  
     <img alt="Tera Term 選択の画面" src="../images/r1_ttboot_01.png" width=60%>  
-    >確認： Tera Term のウィンドウが表示されれば成功  
+    > 確認： Tera Term のウィンドウが表示されれば成功  
     <img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
@@ -171,7 +171,7 @@
 3.  `次へ` を押下する。  
     <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=60%>  
 4.  `Project name` を記入する。  
-    >注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。  
+    > 注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。  
     <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=60%>  
 5.  `次へ` を押下する。  
     <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
@@ -189,7 +189,7 @@
     <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
 12.  `終了` を押下する。  
     <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
-        >確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
+        > 確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
     <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
