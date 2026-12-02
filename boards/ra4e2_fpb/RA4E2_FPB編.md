@@ -217,8 +217,8 @@ Tera Term を設定する手順を示す。
 なお、この節は [2.1 使用するツールと接続方法](#21-使用するツールと接続方法) および [2.2 通信設定(ポート、ボーレートなど)](#22-通信設定ポートボーレートなど) の後に実施する。  
 動作確認の手順を示す。  
 
-1.  GitHub から `test_uart.zip` をダウンロードする。  
-    <img alt="" src="..\images\r1_testuart_01.png" width=50%>  
+1.  [GitHub]() から `test_uart.zip` をダウンロードする。  
+    <img alt="プロジェクトダウンロードの画面" src="..\images\r1_testuart_01.png" width=50%>  
 2.  e² studio を起動する。  
 3. メニューの `ファイル(F)` > `インポート(I)` を押下。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_02.png" width=50%>  
@@ -246,6 +246,10 @@ Tera Term を設定する手順を示す。
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_13.png" width=50%>  
 15.  `デバッグ(D)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_14.png" width=50%>  
+16.  `切り替え` を押下する。  
+    <img alt="パースペクティブの画面" src="..\images\r1_testuart_15.png" width=50%>  
+17.  `ステップオーバー(F6)` を押下し `entry 関数` の処理に入る。
+    <img alt="デバッグ中の画面" src="..\images\r1_testuart_16.png" width=50%>  
         > 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
     <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
