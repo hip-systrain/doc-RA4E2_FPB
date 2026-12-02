@@ -247,7 +247,7 @@ Tera Term を設定する手順を示す。
 15.  `デバッグ(D)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_14.png" width=50%>  
         > 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
-        <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
+    <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
 ## 3. プロジェクト作成
 この章では、e² studio にて新規にFPB-RA4E2用のプロジェクトを作成する手順と、プロジェクトの構成について記載する。  
