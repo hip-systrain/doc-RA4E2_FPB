@@ -122,7 +122,7 @@
     <img alt="追加タスクの選択の画面" src="../images/r1_ttinstall_12.png" width=60%>  
 14.  `インストール(I)`を押下する。  
     <img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
-        >確認：次の画像が表示されればインストール成功  
+        > 確認：次の画像が表示されればインストール成功  
     <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
 
 ### 1.2 ドライバのインストール
