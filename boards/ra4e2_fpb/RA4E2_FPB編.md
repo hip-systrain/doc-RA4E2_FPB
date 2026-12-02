@@ -185,7 +185,7 @@ Tera Term を起動する手順を示す。
  - Tera Term  
  - e² studio  
 
-#### 接続方法
+#### 2.1.2 接続方法
 FPB-RA4E2 を PC に接続する手順を示す。  
 1. 変換ケーブルの microB 端子を FPB-RA4E2 に接続する。  
     <img alt="マイコン接続の画面" src="../images/r1_mcconnect_01.jpg" width=30%>  
