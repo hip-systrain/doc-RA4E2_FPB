@@ -703,7 +703,7 @@ Tera Term を起動する手順を示す。
 3.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、デバッグを開始する。  
     <img src="../images/r3_write_and_debug_03.png" width=60%>
 4.  ` パースペクティブ切り替えの確認 ` ダイアログにて ` 切り替え ` ボタンを押下することで ` デバッグ・パースペクティブ ` に切り替える。  
-    <img src="../images/r3_write_and_debug_04.png" width=60%>
+    <img src="../images/r3_write_and_debug_04.png" width=40%>
 5.  エントリポイント(ResetHandler 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 ` ボタンを押下、または ` F8 ` キーを押下することで次のエントリポイント(main 関数)までのデバッグを行う。  
     <img src="../images/r3_write_and_debug_05.png" width=60%>
 6.  エントリポイント(main 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 ` ボタンを押下、または ` F8 ` キーを押下することで main 関数開始以降のデバッグを行う。  
@@ -754,13 +754,13 @@ Tera Term を起動する手順を示す。
 この項では、デバッグ実行中のメモリの状態を確認する。
 
 1.  ` メモリービュー ` にて ` メモリー・モニターの追加 ` ボタンを押下する。  
-    <img src="../images/r3_check_variable_01.png" width=60%>
+    <img src="../images/r3_check_memory_01.png" width=60%>
 2.  ` モニター・メモリー ` ダイアログに確認したい変数などのアドレスを入力する。  
-    <img src="../images/r3_check_variable_02.png" width=60%>
+    <img src="../images/r3_check_memory_02.png" width=30%>
 3.  ` OK ` ボタンを押下することで ` モニター・メモリー ` ダイアログを閉じる。  
-    <img src="../images/r3_check_variable_03.png" width=60%>
+    <img src="../images/r3_check_memory_03.png" width=30%>
 4.  ` メモリービュー ` にて、モニターしているアドレスのメモリ状態を確認する。  
-    <img src="../images/r3_check_variable_04.png" width=60%>
+    <img src="../images/r3_check_memory_04.png" width=60%>
 
 > 確認：題材6の ` led_thread_entry ` 関数内の変数 ` blink_mode ` 宣言箇所でブレークしている状態で ` メモリービュー ` にて変数 ` &blink_mode ` を追加したときに、そのアドレスのメモリ状態が ` 00 ` であることを確認できれば成功
 
