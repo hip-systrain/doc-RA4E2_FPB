@@ -70,7 +70,7 @@
 この節では、FPB-RA4E2 の開発に使用するツールである、 e² studio と Tera Term をインストールする。  
 
 #### 1.1.1 e² studio
-この項では e² studio(v.6.6.0) をインストールする手順を示す。  
+この項では e² studio(v.6.6.0) をインストールする。  
 1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
 2. GitHubページ内の `here` から e² studio の Windows用 インストーラ (setup_fsp_v6_6_0_e2s_v2026-07.exe) をダウンロードする。  
     <img alt="e² studio ダウンロードの画面" src="../images/r1_e2install_01.png" width=60%>  
@@ -88,15 +88,17 @@
     <img alt="使用許諾契約書の同意の画面" src="../images/r1_e2install_07.png" width=60%>  
 9.  `インストール` を押下する。  
     <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
+    > 注意：インストール押下後、画像に示す警告が表示された場合は `インストール(I)`・ `インストールする(I)` を押下し続行する  
+    <img alt="インストール時の警告(Windowsセキュリティ)の画面" src="../images/r1_e2installcarefull_01.png" width=40%>  
+    <img alt="インストール時の警告(Renesasセキュリティ)の画面" src="../images/r1_e2installcarefull_02.png" width=40%>  
 10. 「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、 PC ログイン時のユーザー名とパスワードを入力し続行する。
-    > 確認：入力後次の画面が表示されればインストール成功  
-    > 注意： `OK` の押下後、自動でブラウザが開かれる。赤枠部分のチェックを外すとブラウザが開かれなくなる。なお、これによる動作の不具合などはない。  
-    <img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
+> 確認：入力後次の画面が表示されればインストール成功  
+<img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
 
 #### 1.1.2 Tera Term
-この項では Tera Term をインストールする手順を示す。  
+この項では Tera Term をインストールする。  
 1. [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases) にアクセスする。  
-2. GitHubページ下部の **Assets** から `Tera Term-5.7.1-x64.exe` をダウンロードする。  
+2. GitHubページ下部の `Assets` から `Tera Term-5.7.1-x64.exe` をダウンロードする。  
     <img alt="Tera Term ダウンロードの画面" src="../images/r1_ttinstall_01.png" width=60%>  
 3. ダウンロードした `Tera Term-5.7.1-x64.exe` を起動する。  
     <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
@@ -104,7 +106,7 @@
     <img alt="インストールモードの選択の画面" src="../images/r1_ttinstall_03.png" width=60%>  
 5.  `OK` を押下する。  
     <img alt="セットアップ言語選択の画面" src="../images/r1_ttinstall_04.png" width=60%>  
-6.  `同意する(A)` を押下する。  
+6.  `同意する(A)` を選択する。  
     <img alt="使用許諾契約書の画面" src="../images/r1_ttinstall_05.png" width=60%>  
 7.  `次へ(N)` を押下する。  
     <img alt="使用許諾契約書次への画面" src="../images/r1_ttinstall_06.png" width=60%>  
@@ -122,18 +124,18 @@
     <img alt="追加タスクの選択の画面" src="../images/r1_ttinstall_12.png" width=60%>  
 14.  `インストール(I)`を押下する。  
     <img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
-        > 確認：次の画像が表示されればインストール成功  
-    <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
+> 確認：次の画像が表示されればインストール成功  
+<img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
 
 ### 1.2 ドライバのインストール
-[1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱された e² studio をインストールするため、本節で FSP のインストールはしない。 
+[1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱された e² studio をインストールするため、この節では、ドライバをインストールしない。  
 
 ### 1.3 インストールできたことの確認
 本節では、 ツール・ドライバがインストールできたことの確認として、e² studio と Tera Term を起動する。  
 
 #### 1.3.1 e² studio の起動
-この項では e² studio を起動する手順を示す。
-1. スタート画面を開く。  
+この項では e² studio を起動する。
+1.  スタートボタンを押下することでスタート画面を開く。  
     <img alt="スタート画面を開くの画面" src="../images/r1_e2boot_01.png" width=60%>  
 2.  `ビュー:` から `一覧` を選択する。  
     <img alt="アプリの一覧を表示するの画面" src="../images/r1_e2boot_02.png" width=60%>  
@@ -143,15 +145,15 @@
     <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=60%>  
 5.  `起動` を押下する。  
     <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>   
-    > 確認： e² studio のウィンドウが表示されれば成功  
-    <img alt="e² studio 起動後の画面" src="../images/r1_e2bootcheck_01.png" width=60%>  
+> 確認： e² studio のウィンドウが表示されれば成功  
+<img alt="e² studio 起動後の画面" src="../images/r1_e2bootcheck_01.png" width=60%>  
 
 #### 1.3.2 Tera Term の起動
-この項では Tera Term を起動する手順を示す。  
+この項では Tera Term を起動する。  
 1. デスクトップから `Tera Term 5` を起動する。  
     <img alt="Tera Term 選択の画面" src="../images/r1_ttboot_01.png" width=60%>  
-    > 確認： Tera Term のウィンドウが表示されれば成功  
-    <img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
+> 確認： Tera Term のウィンドウが表示されれば成功  
+<img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
 
@@ -189,8 +191,8 @@
     <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
 12.  `終了` を押下する。  
     <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
-        > 確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
-    <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
+> 確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
+<img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
 この節ではプロジェクトの構成とフォルダ・ファイルの役割について記載する。  
@@ -198,8 +200,7 @@
 
 #### 3.2.1 プロジェクト構成
 この項ではプロジェクトの構成、およびフォルダ・ファイルの役割について記載する。  
-プロジェクト直下のフォルダとファイルの概要、およびユーザーによる編集の可・不可を表〇に示す。  
-**表〇：**  
+プロジェクト直下のフォルダとファイルの概要、およびユーザーによる編集の可・不可を次に示す。
 | フォルダ / ファイル名 | 概要 | ユーザーによる編集 |
 | :- | :- | :-: |  
 | ra | FSP のドライバ本体や CMSIS 関連ファイルを格納するフォルダ | × |  
@@ -213,15 +214,13 @@
 #### 3.2.2 コンフィグレーションエディタ
 この項ではコンフィグレーションエディタの概要と画面構成について記載する。  
 ソースコードの自動生成およびFSPの設定は、プロジェクト直下にある `configuration.xml` を開くことで表示される `コンフィグレーションエディタ` から行う。  
-コンフィグレーションエディタの構成を図〇に示す。  
-図〇：<!--(生成ボタン、タブの中身、タブ一覧、を示す)-->  
+コンフィグレーションエディタの構成を次に示す。  
 <img alt="コンフィグレーションエディタ構成の画面" src="../images/r1_e2config.png" width=60%>   
 ①：押下することでソースコードが自動生成される  
 ②：FSPの設定を行う  
 ③：FSPの設定するタブを切り替える  
 
-コンフィグレーションエディタのタブについて、各タブの概要を表〇に示す。タブの詳細は[Renesas公式資料](https://www.renesas.com/ja/document/qsg/renesas-ra-family-e2-studio-2023-10-or-higher-quick-start-guide?queryID=741640390418727f4c23eb0aa50d46ce)を参照すること。  
-表：  
+コンフィグレーションエディタのタブについて、各タブの概要を次に示す。タブの詳細は[Renesas公式資料](https://www.renesas.com/ja/document/qsg/renesas-ra-family-e2-studio-2023-10-or-higher-quick-start-guide?queryID=741640390418727f4c23eb0aa50d46ce)を参照すること。  
 | タブ名 | 概要 |
 |:-|:-|
 | Summary | プロジェクトの概要が記載されている |
