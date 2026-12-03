@@ -171,8 +171,8 @@ Tera Term を起動する手順を示す。
     >パス： C:\\Users\\<user_name\\AppData\\Local\\Programs\\teraterm5  
 
     <img alt="Tera Term 選択の画面" src="../images/R1_ttcheck_01.png" width=60%>  
-    >確認： Tera Term のウィンドウが表示されれば成功  
-    <img alt="Tera Term 起動後の画面" src="../images/R1_ttcheck_02.png" width=60%>  
+>確認： Tera Term のウィンドウが表示されれば成功  
+<img alt="Tera Term 起動後の画面" src="../images/R1_ttcheck_02.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
 この章では、シリアル通信によって FPB-RA4E2 を動作させる手順について記載する。  
@@ -186,41 +186,40 @@ Tera Term を起動する手順を示す。
  - e² studio  
 
 #### 2.1.2 接続方法
-FPB-RA4E2 を PC に接続する手順を示す。  
+この項では、FPB-RA4E2 を PC に接続する。  
+
 1. 変換ケーブルの microB 端子を FPB-RA4E2 に接続する。  
     <img alt="マイコン接続の画面" src="../images/r1_mcconnect_01.jpg" width=30%>  
 2. 変換ケーブルの USB 端子を PC に接続する。  
     <img alt="PC 接続の画面" src="../images/r1_mcconnect_02.jpg" width=30%>  
-    > 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (COM4)` があれば成功  
-    <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
+> 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (COM4)` があれば成功  
+<img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
 ### 2.2 通信設定(ポート、ボーレートなど)
-この節では、 Tera Term に対し FPB-RA4E2 のシリアル通信の設定をする。  
-Tera Term を設定する手順を示す。  
+この節では、 Tera Term に対し FPB-RA4E2 のシリアル通信の設定をする。   
 
 1. Tera Term を起動する。  
-2.  `シリアル通信` を押下する。  
+2.  `シリアル通信` を選択する。  
     <img alt="通信形式指定の画面" src="..\images\r1_ttsetserial_01.png" width=30%>  
 3.  `COM4: USB シリアル デバイス (COM4)` を選択する。  
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_02.png" width=30%>  
 4.  `OK` を押下する。  
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_03.png" width=30%>  
-5.  `設定(S)` > `シリアルポート(E)...` を押下する。  
+5.  メニューから `設定(S)` > `シリアルポート(E)...` を選択することでシリアルポートのオプションを開く。  
     <img alt="設定欄を開くの画面" src="..\images\r1_ttsetserial_04.png" width=50%>  
 6.  `スピード(E)` を `115200` に設定する。  
     <img alt="数値変更の画面" src="..\images\r1_ttsetserial_05.png" width=50%>  
 7.  `OK` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_ttsetserial_06.png" width=50%>  
+> 確認：[2.3 動作確認](#23-動作確認)にてテストコードが実行できれば成功
 
 ### 2.3 動作確認
-この節では、動作確認として e² studio を用いてテストコードを実行する。  
-なお、この節は [2.1 使用するツールと接続方法](#21-使用するツールと接続方法) および [2.2 通信設定(ポート、ボーレートなど)](#22-通信設定ポートボーレートなど) の後に実施する。  
-動作確認の手順を示す。  
+この節では、動作確認として e² studio を用いてテストコードを実行する。   
 
-1.  [GitHub]() から `test_uart.zip` をダウンロードする。  
+1.  [GitHub](https://github.com/hip-systrain/doc-RA4E2_FPB) から `test_uart.zip` をダウンロードする。  
     <img alt="プロジェクトダウンロードの画面" src="..\images\r1_testuart_01.png" width=50%>  
 2.  e² studio を起動する。  
-3. メニューの `ファイル(F)` > `インポート(I)` を押下。  
+3. メニューから `ファイル(F)` > `インポート(I)` を選択することでインポートウィザードを開く。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_02.png" width=50%>  
 4.  `一般` > `既存プロジェクトをワークスペースへ` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_03.png" width=30%>  
@@ -238,20 +237,20 @@ Tera Term を設定する手順を示す。
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
 11. プロジェクト・エクスプローラーから `test_uert` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_10.png" width=50%>  
-12. メニューの `プロジェクト(P)` > `プロジェクトのビルド(B)` を押下する。  
+12. メニューから `プロジェクト(P)` > `プロジェクトのビルド(B)` を選択することでプロジェクトをビルドする。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_11.png" width=50%>  
-13. メニューの `実行(R)` > `デバッグの構成(B)...` を押下する。  
+13. メニューから `実行(R)` > `デバッグの構成(B)...` を選択することでデバッグの構成ウィザードを開く。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_12.png" width=50%>  
-14.  `Renesas GDB Hardware Debugging` > `test_uart Debug_Flat` を選択する。  
+14.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_13.png" width=50%>  
-15.  `デバッグ(D)` を押下する。  
+15.  デバッグの構成ウィザード下部の `デバッグ(D)` を押下することで、コードの書き込みとデバッグを開始する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_14.png" width=50%>  
 16.  `切り替え` を押下する。  
     <img alt="パースペクティブの画面" src="..\images\r1_testuart_15.png" width=50%>  
-17.  `ステップオーバー(F6)` を押下し `entry 関数` の処理に入る。
+17.  `ステップオーバー(F6)` を押下し `entry 関数` の処理に入る。  
     <img alt="デバッグ中の画面" src="..\images\r1_testuart_16.png" width=50%>  
-        > 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
+> 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
+<img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
 ## 3. プロジェクト作成
 この章では、e² studio にて新規にFPB-RA4E2用のプロジェクトを作成する手順と、プロジェクトの構成について記載する。  
