@@ -319,19 +319,20 @@
 
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
-
+この章では、 RTOS を導入しない題材を実装する。
 <!-- 各題材の節は「作るもの → 配線 → プログラム → ビルドと書込み → 動作確認」の順で書く -->
 
 ### 4.1 題材1:LED点滅
-この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
+この節では、500msごとにLEDを点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
@@ -356,20 +357,21 @@
 9.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ### 4.2 題材2:ボタン入力
 この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r2_fsp_config_19.png" width=60%>
 4.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
@@ -397,17 +399,18 @@
 10. デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のスイッチを押している間、LEDが点灯していれば成功
 
 ### 4.3 題材3:UART出力
 
 この節では、スイッチを押した回数を数えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r2_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
@@ -415,7 +418,7 @@
     <img src="../images/r2_fsp_config_06.png" width=60%>
 6.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-7.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+7.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 8.  エディターにて ` hal_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
@@ -458,17 +461,18 @@
 13.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 4.4 題材4:タイマ割込み
 
-この節では、スイッチを押した回数を数えるプログラムを実装する。  
+この節では、タイマ割り込みを使用して500msごとにLEDを点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r2_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
@@ -490,7 +494,7 @@
         <img src="../images/r2_fsp_config_08.png" width=60%>
 8.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。
     ```c
@@ -525,25 +529,29 @@
 15.   デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 この章では、 FreeRTOS を導入した題材を実装する。
 ### 5.1 FreeRTOSの導入・設定
 この節では、 FreeRTOS を導入したプロジェクトを作成する。
-1. プロジェクト作成ウィザードの ` Build Artifact and RTOS Selection ` ページにて、 ` RTOS Selection ` の項目を ` FreeRTOS ` に設定する。
-2. その他の項目を新規プロジェクトの作成と同じに設定する。
-3. プロジェクト作成ウィザードを終了する。
-> 確認：生成された configuration.xml ファイルをクリックし、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。
+1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順1から手順9に従い、新規プロジェクト作成を進める。
+2. RTOS 選択の画面にて、 ` FreeRTOS ` を選択する。  
+
+3.  ` 次へ ` を押下する。  
+
+4. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順11から手順12に従い、新規プロジェクトを作成を終了する。
+> 確認：生成された configuration.xml ファイルを開き、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。
 
 ### 5.2 題材5:複数タスク
 この節では、 LED を点滅させるタスクとボタンを押した回数を数えるタスクを同時に動かすプログラムを FreeRTOS で実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r2_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
@@ -574,7 +582,7 @@
     <img src="../images/r3_fsp_config_13.png" width=60%>
 13. ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_14.png" width=60%>
-14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
+14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
 15. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
     #include <stdio.h>
@@ -612,7 +620,7 @@
         vTaskDelay(pdMS_TO_TICKS(10));
     }
     ```
-17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
+17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。
 18. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
     ```c
     FSP_PARAMETER_NOT_USED (pvParameters);
@@ -642,11 +650,12 @@
 ### 5.3 題材6:タスク間通信
 この節では、LEDの点滅速度をボタンを押して切り替えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r2_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
@@ -683,7 +692,7 @@
         <img src="../images/r3_fsp_config_17.png" width=60%>
 13.  ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_18.png" width=60%>
-14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
+14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
 15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
     ```c
     FSP_PARAMETER_NOT_USED (pvParameters);
@@ -716,7 +725,7 @@
         vTaskDelay (pdMS_TO_TICKS(10));
     }
     ```
-16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
+16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。
 17. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数内に次のコードを記入する。
     ```c
     FSP_PARAMETER_NOT_USED (pvParameters);
