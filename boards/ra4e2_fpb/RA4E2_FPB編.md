@@ -196,7 +196,7 @@ Tera Term を起動する手順を示す。
 <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
 ### 2.2 通信設定(ポート、ボーレートなど)
-この節では、 Tera Term に対し FPB-RA4E2 のシリアル通信の設定をする。   
+この節では、 Tera Term にて FPB-RA4E2 のシリアル通信の設定をする。   
 
 1. Tera Term を起動する。  
 2.  `シリアル通信` を選択する。  
