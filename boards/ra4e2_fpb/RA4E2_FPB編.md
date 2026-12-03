@@ -312,11 +312,13 @@ Tera Term を起動する手順を示す。
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
+3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r2_fsp_config_19.png" width=60%>
+4.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
     <img src="../images/r2_cording_01.png" width=60%>
-5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
     void hal_entry(void)
     {
@@ -337,13 +339,13 @@ Tera Term を起動する手順を示す。
 
         /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
-6.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+7.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-7.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+8.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
     <img src="../images/r2_write_and_debug_01.png" width=60%>
-8.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+9.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img src="../images/r2_write_and_debug_02.png" width=60%>
-9.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
+10. デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
 > 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
@@ -356,19 +358,21 @@ Tera Term を起動する手順を示す。
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
+3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r2_fsp_config_19.png" width=60%>
+4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
-4.   ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
+5.   ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
     <img src="../images/r2_fsp_config_06.png" width=60%>
-5.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
+6.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-6.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+7.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
     <img src="../images/r2_cording_01.png" width=60%>
-7.  エディターにて ` hal_entry.c ` ファイルの冒頭に次のコードを記入する。
+8.  エディターにて ` hal_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
     #include <stdio.h>
     ```
-8.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
     void hal_entry(void)
     {
@@ -400,13 +404,13 @@ Tera Term を起動する手順を示す。
 
         /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
-9.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+10. 上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-10.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+11.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
     <img src="../images/r2_write_and_debug_01.png" width=60%>
-11.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+12.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img src="../images/r2_write_and_debug_02.png" width=60%>
-12.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
+13.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
 > 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
@@ -419,29 +423,31 @@ Tera Term を起動する手順を示す。
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
+3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r2_fsp_config_19.png" width=60%>
+4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
-4.   ` Timers `  >  ` Timer, General PWM(r_gpt) ` を選択することで、スレッドに GPT モジュールを追加する。  
+5.   ` Timers `  >  ` Timer, General PWM(r_gpt) ` を選択することで、スレッドに GPT モジュールを追加する。  
     <img src="../images/r2_fsp_config_06.png" width=60%>
-5.   ` プロパティー ` タブにて ` General ` 内の項目を次のように設定する。
+6.   ` プロパティー ` タブにて ` General ` 内の項目を次のように設定する。
         | 項目 | 内容 |
         |--|--|
         | Period | 500 |
         | Period Unit | Miliseconds |
 
         <img src="../images/r2_fsp_config_07.png" width=60%>
-6.   ` プロパティー ` タブにて ` Interrupts ` 内の項目を次のように設定する。
+7.   ` プロパティー ` タブにて ` Interrupts ` 内の項目を次のように設定する。
         | 項目 | 内容 |
         |--|--|
         | Callback | timer_callback |
         | Overflow/Crest Interrupt Priority | Priority 2 |
 
         <img src="../images/r2_fsp_config_08.png" width=60%>
-7.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
+8.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-8.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
     <img src="../images/r2_cording_01.png" width=60%>
-9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。
+10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。
     ```c
     void timer_callback(timer_callback_args_t * p_args)
     {
@@ -462,7 +468,7 @@ Tera Term を起動する手順を示す。
      * is called by main() when no RTOS is used.
      **********************************************************************************************************************/
     ```
-10.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+11.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
     ```c
     void hal_entry(void)
     {
@@ -474,13 +480,13 @@ Tera Term を起動する手順を示す。
 
         /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
-11.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+12.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-12.   上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+13.   上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
     <img src="../images/r2_write_and_debug_01.png" width=60%>
-13.   デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+14.   デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img src="../images/r2_write_and_debug_02.png" width=60%>
-14.   デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
+15.   デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r2_write_and_debug_03.png" width=60%>
  
 > 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
@@ -501,42 +507,44 @@ Tera Term を起動する手順を示す。
     <img src="../images/r3_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
+3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r2_fsp_config_19.png" width=60%>
+4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
-4.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
+5.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
     <img src="../images/r3_fsp_config_06.png" width=60%>
-5.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+6.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
     <img src="../images/r3_fsp_config_08.png" width=60%>
-6.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+7.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | sw_thread |
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-7.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
-8.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+8.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
+9.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | led_thread |
         | Name | LED Thread |
 
         <img src="../images/r3_fsp_config_10.png" width=60%>
-9.  ` Stacks ` タブにて ` Threads ` ペインのツリーから ` SW Thread ` を選択する。  
+10. ` Stacks ` タブにて ` Threads ` ペインのツリーから ` SW Thread ` を選択する。  
     <img src="../images/r3_fsp_config_11.png" width=60%>
-10. ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
+11. ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r3_fsp_config_12.png" width=60%>
-11. ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
+12. ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
     <img src="../images/r3_fsp_config_13.png" width=60%>
-12. ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
+13. ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_14.png" width=60%>
-13. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
-14. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。
+14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
+15. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
     #include "sw_thread.h"
     #include <stdio.h>
     ```
-15. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
+16. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
     ```c
     /* SW Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -574,8 +582,8 @@ Tera Term を起動する手順を示す。
         }
     }
     ```
-16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
-17. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
+17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
+18. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
     ```c
     /* LED Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -596,13 +604,13 @@ Tera Term を起動する手順を示す。
         }
     }
     ```
-18.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+19.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r3_build_project_01.png" width=60%>
-19.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+20.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
     <img src="../images/r3_write_and_debug_01.png" width=60%>
-20.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+21.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img src="../images/r3_write_and_debug_02.png" width=60%>
-21.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
+22.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r3_write_and_debug_03.png" width=60%>
  
 > 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
@@ -614,32 +622,34 @@ Tera Term を起動する手順を示す。
     <img src="../images/r3_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
+3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r2_fsp_config_19.png" width=60%>
+4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
-4.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
+5.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
     <img src="../images/r3_fsp_config_06.png" width=60%>
-5.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+6.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
     <img src="../images/r3_fsp_config_08.png" width=60%>
-6.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+7.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | sw_thread |
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-7.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
-8.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+8.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
+9.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | led_thread |
         | Name | LED Thread |
 
         <img src="../images/r3_fsp_config_10.png" width=60%>
-9.   ` Stacks ` タブにて ` Objects ` ペインの ` New Object ` ボタンを押下する。  
+10.  ` Stacks ` タブにて ` Objects ` ペインの ` New Object ` ボタンを押下する。  
     <img src="../images/r3_fsp_config_15.png" width=60%>
-10.  ` Queue ` を選択することでキューオブジェクトを追加する。  
+11.  ` Queue ` を選択することでキューオブジェクトを追加する。  
     <img src="../images/r3_fsp_config_16.png" width=60%>
-11.  ` プロパティー ` タブにて ` Symbol ` 、 ` Item Size (Bytes) ` および ` Queue Length (Items) ` を次のように設定する。
+12.  ` プロパティー ` タブにて ` Symbol ` 、 ` Item Size (Bytes) ` および ` Queue Length (Items) ` を次のように設定する。
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | g_blink_mode_queue |
@@ -647,10 +657,10 @@ Tera Term を起動する手順を示す。
         | Queue Length (Items) | 1 |
 
         <img src="../images/r3_fsp_config_17.png" width=60%>
-12.  ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
+13.  ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_18.png" width=60%>
-13.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
-14. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
+14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
+15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
     ```c
     /* SW Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -687,8 +697,8 @@ Tera Term を起動する手順を示す。
         }
     }
     ```
-15.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
-16. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数内に次のコードを記入する。
+16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
+17. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数内に次のコードを記入する。
     ```c
     /* LED Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -720,13 +730,13 @@ Tera Term を起動する手順を示す。
         }
     }
     ```
-17.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+18.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r3_build_project_01.png" width=60%>
-18.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+19.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
     <img src="../images/r3_write_and_debug_01.png" width=60%>
-19. デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+20. デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
     <img src="../images/r3_write_and_debug_02.png" width=60%>
-20.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
+21.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
     <img src="../images/r3_write_and_debug_03.png" width=60%>
  
 > 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
