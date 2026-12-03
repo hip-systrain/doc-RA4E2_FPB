@@ -746,7 +746,10 @@ Tera Term を起動する手順を示す。
 
 ## 8. 参考資料
 
-- 
+- [ルネサスRAファミリビギナーズガイド](https://www.renesas.com/ja/document/gde/1520091)
+- [統合開発環境 e² studio 2023-10 以上 ユーザーズマニュアル クイックスタートガイド](https://www.renesas.com/ja/document/qsg/renesas-ra-family-e2-studio-2023-10-or-higher-quick-start-guide?queryID=741640390418727f4c23eb0aa50d46ce)
+- [RA FSP ドキュメント](https://renesas.github.io/fsp/index.html)
+
 
 <!-- ボード独自の追加章がある場合は、ここから「## 9. 〜」として追加する -->
 
