@@ -74,11 +74,10 @@
 開発環境として用いるツールとドライバを以下の節で示す。  
 
 ### 1.1 ツールのインストール
-この節では FPB-RA4E2 の開発環境として用いるツールを示す。  
-インストールするツールを次に示す。  
+この節では FPB-RA4E2 の開発環境としてツールをインストールする。  
+次に示すツールごとのインストール手順を以下の項で示す。  
  - e² studio
- - Tera Term
-また、ツールごとにインストールの手順を以下の項で示す。  
+ - Tera Term  
 
 #### 1.1.1 e² studio のインストール
 この項では FSP 同梱版の e² studio をインストールする。  
@@ -139,10 +138,7 @@
 <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
 
 ### 1.2 ドライバのインストール
-この節では FPB-RA4E2 の開発環境として用いるドライバを示す。  
-インストールするドライバを次に示す。  
- - FSP(Flexible Software Package)
-なお、[1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱されたツールをインストールしているため、この節ではドライバのインストールをする必要がない。  
+[1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱されたツールをインストールしているため、この節では追加でドライバをインストールする必要はない。  
 
 ### 1.3 インストールできたことの確認
 この節ではツールとドライバがインストールできたことの確認を行う。
@@ -151,32 +147,24 @@
 #### 1.3.1 e² studio のバージョン確認
 この項では e² studio のバージョンを確認する。  
 1.  e² studio を起動する。  
-   > e² studio を起動する方法については、[3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順を参照  
 2. メニューの `ヘルプ(H)` > `e² studio について(A)` からバージョンを確認する  
-    <img alt="e2studioのバージョンを確認するの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
-> 確認： `Version:` が GitHub でダウンロードしたインストーラのバージョンと一致していれば成功  
-<img alt="e2studioのバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
-<img alt="e2studioのバージョンを確認するの画面" src="../images/r1_e2vercheck_03.png" width=60%>  
-1.  スタートボタンを押下することでスタート画面を開く。  
-    <img alt="スタート画面を開くの画面" src="../images/r1_e2boot_01.png" width=60%>  
-2.  `ビュー:` から `一覧` を選択する。  
-    <img alt="アプリの一覧を表示するの画面" src="../images/r1_e2boot_02.png" width=60%>  
-3. `すべて` の欄から e² studio を起動する。  
-    > 画像では `Renesas RA v.6.6.0 e2 studio` を起動している  
-    <img alt="e² studio 選択の画面" src="../images/r1_e2boot_03.png" width=60%>  
-4.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
-    <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=60%>  
-5.  `起動` を押下する。  
-    <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=60%>   
-> 確認： e² studio のウィンドウが表示されれば成功  
-<img alt="e² studio 起動後の画面" src="../images/r1_e2bootcheck_01.png" width=60%>  
+    <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
+> 確認： `Version:` が リリースノートのバージョンと一致していれば成功  
+<img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
+<img alt="e² studio のバージョンを確認するの画面(GitHub)" src="../images/r1_e2vercheck_03.png" width=60%>  
+
 
 #### 1.3.2 Tera Term のバージョン確認
 この項では Tera Term のバージョンを確認する。  
-1. デスクトップから Tera Term を起動する。  
-    <img alt="Tera Term 選択の画面" src="../images/r1_ttboot_01.png" width=60%>  
-> 確認： Tera Term のウィンドウが表示されれば成功  
-<img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
+1.  Tera Term を起動する。  
+2.  `Tera Term:新しい接続` のウィンドウを閉じる。  
+    <img alt="Tera Term の設定画面を閉じるの画面" src="../images/r1_ttvercheck_01.png" width=40%>  
+3.  `ヘルプ(H)` > `Tera Term について(A)...`  
+    <img alt="Tera Term のヘルプを開く画面" src="../images/r1_ttvercheck_02.png" width=40%>  
+> 確認： `Version` が リリースノートのバージョンと一致していれば成功  
+<img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
+<img alt="Tera Term のバージョンを確認するの画面(GitHub)" src="../images/r1_ttvercheck_04.png" width=60%>  
+
 
 ## 2. シリアルターミナルの使い方
 この章では、シリアル通信によって FPB-RA4E2 を動作させる手順について記載する。  
