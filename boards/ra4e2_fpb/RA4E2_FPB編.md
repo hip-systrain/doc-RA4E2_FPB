@@ -76,14 +76,13 @@
 ### 1.1 ツールのインストール
 この節では FPB-RA4E2 の開発環境としてツールをインストールする。  
 次に示すツールごとのインストール手順を以下の項で示す。  
- - e² studio
+ - e² studio  
  - Tera Term  
 
 #### 1.1.1 e² studio のインストール
 この項では FSP 同梱版の e² studio をインストールする。  
+> 2026/11/12時点での最新のバージョンである `2026-07` をインストールしている  
 1.  GitHub の[FSP リリースノート](https://github.com/renesas/fsp/releases) から最新バージョンのインストーラをダウンロードする。  
-    > 画像では v2026.7.0 をダウンロードしている  
-    <img alt="e² studio ダウンロードの画面" src="../images/r1_e2install_01.png" width=60%>  
 2. ダウンロードしたインストーラを起動する。  
     <img alt="e² studio ダウンロード選択の画面" src="../images/r1_e2install_02.png" width=60%>  
 3.  `Current user` を選択する。  
@@ -94,7 +93,7 @@
     <img alt="インストール形式選択次への画面" src="../images/r1_e2install_05.png" width=60%>  
 6.  `Next>` を押下する。  
     <img alt="インストール条件精査の画面" src="../images/r1_e2install_06.png" width=60%>  
-7.  `ソフトウェア契約の条件に同意します` にチェックを入れる。    
+7.  `ソフトウェア契約の条件に同意します` にチェックを入れる。  
     <img alt="使用許諾契約書の同意の画面" src="../images/r1_e2install_07.png" width=60%>  
 8.  `インストール` を押下する。  
     <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
@@ -107,32 +106,31 @@
 
 #### 1.1.2 Tera Term のインストール
 この項では Tera Term をインストールする。  
+> 2026/11/12時点での最新のバージョンである `5.7.1` をインストールしている  
 1.  GitHubの [Tera Term リリースノート](https://github.com/TeraTermProject/teraterm/releases) から最新バージョンのインストーラをダウンロードする。  
-    > 画像では v.5.7.1 をダウンロードしている  
-    <img alt="Tera Term ダウンロードの画面" src="../images/r1_ttinstall_01.png" width=60%>  
-3. ダウンロードしたインストーラを起動する。  
+2. ダウンロードしたインストーラを起動する。  
     <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
-4.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
+3.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
     <img alt="インストールモードの選択の画面" src="../images/r1_ttinstall_03.png" width=40%>  
-5.  `OK` を押下する。  
+4.  `OK` を押下する。  
     <img alt="セットアップ言語選択の画面" src="../images/r1_ttinstall_04.png" width=30%>  
-6.  `同意する(A)` を選択する。  
+5.  `同意する(A)` を選択する。  
     <img alt="使用許諾契約書の画面" src="../images/r1_ttinstall_05.png" width=60%>  
-7.  `次へ(N)` を押下する。  
+6.  `次へ(N)` を押下する。  
     <img alt="使用許諾契約書次への画面" src="../images/r1_ttinstall_06.png" width=60%>  
-8.  `次へ(N)` を押下する。  
+7.  `次へ(N)` を押下する。  
     <img alt="インストール先指定の画面" src="../images/r1_ttinstall_07.png" width=60%>  
-9.  `次へ(N)` を押下する。  
+8.  `次へ(N)` を押下する。  
     <img alt="コンポーネントの選択の画面" src="../images/r1_ttinstall_08.png" width=60%>  
-10.  `日本語(J)` を選択する。    
+9.   `日本語(J)` を選択する。  
     <img alt="言語の選択の画面" src="../images/r1_ttinstall_09.png" width=60%>  
-11.  `次へ(N)` を押下する。  
+10.  `次へ(N)` を押下する。  
     <img alt="言語の選択次への画面" src="../images/r1_ttinstall_10.png" width=60%>  
-12.  `次へ(N)` を押下する。  
+11.  `次へ(N)` を押下する。  
     <img alt="スタートメニューフォルダーの指定画面" src="../images/r1_ttinstall_11.png" width=60%>  
-13.  `次へ(N)` を押下する。  
+12.  `次へ(N)` を押下する。  
     <img alt="追加タスクの選択の画面" src="../images/r1_ttinstall_12.png" width=60%>  
-14.  `インストール(I)`を押下する。  
+13.  `インストール(I)`を押下する。  
     <img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
 > 確認：次の画像が表示されればインストール成功  
 <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
@@ -141,7 +139,7 @@
 [1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱されたツールをインストールしているため、この節では追加でドライバをインストールする必要はない。  
 
 ### 1.3 インストールできたことの確認
-この節ではツールとドライバがインストールできたことの確認を行う。
+この節ではツールとドライバがインストールできたことの確認を行う。  
 ツールがインストールできたことの確認として、 e² studio と Tera Term のバージョンを確認する手順を以下の項で示す。  
 
 #### 1.3.1 e² studio のバージョン確認
@@ -149,9 +147,8 @@
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `e² studio について(A)` からバージョンを確認する  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
-> 確認： `Version:` が リリースノートのバージョンと一致していれば成功  
+> 確認： `Version:` がインストールしたいバージョンと一致していれば成功  
 <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
-<img alt="e² studio のバージョンを確認するの画面(GitHub)" src="../images/r1_e2vercheck_03.png" width=60%>  
 
 
 #### 1.3.2 Tera Term のバージョン確認
@@ -159,11 +156,10 @@
 1.  Tera Term を起動する。  
 2.  `Tera Term:新しい接続` のウィンドウを閉じる。  
     <img alt="Tera Term の設定画面を閉じるの画面" src="../images/r1_ttvercheck_01.png" width=40%>  
-3.  `ヘルプ(H)` > `Tera Term について(A)...`  
+3.  `ヘルプ(H)` > `Tera Term について(A)...` 選択する。  
     <img alt="Tera Term のヘルプを開く画面" src="../images/r1_ttvercheck_02.png" width=40%>  
-> 確認： `Version` が リリースノートのバージョンと一致していれば成功  
+> 確認： `Version` がインストールしたいバージョンと一致していれば成功  
 <img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
-<img alt="Tera Term のバージョンを確認するの画面(GitHub)" src="../images/r1_ttvercheck_04.png" width=60%>  
 
 
 ## 2. シリアルターミナルの使い方
