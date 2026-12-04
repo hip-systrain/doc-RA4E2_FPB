@@ -70,21 +70,19 @@
 ---
 
 ## 1. 開発環境構築
-この章では、 FPB-RA4E2の開発に使用するツール・ドライバをインストールする。  
-
-使用するツールを次に示す。
- - e² studio
- - Tera Term
-
-使用するドライバを次に示す。  
- - FSP(Flexible Software Package)  
+この章では、 FPB-RA4E2の開発環境を構築する。  
+開発環境として用いるツールとドライバを以下の節で示す。  
 
 ### 1.1 ツールのインストール
-この節では、FPB-RA4E2 の開発に使用するツールである、 e² studio と Tera Term をインストールする。  
+この節では、FPB-RA4E2 の開発環境として用いるツールを示す。  
+インストールするツールを次に示す。  
+ - e² studio
+ - Tera Term
+また、ツールごとにインストールの手順を以下の項で示す。  
 
 #### 1.1.1 e² studio
-この項では e² studio(v.6.6.0) をインストールする。  
-1. [Renesas 公式 GitHub](https://github.com/renesas/fsp/releases) にアクセスする。  
+この項では、FSP同梱版の e² studio をインストールする。  
+1. GitHubの [FSP リリース](https://github.com/renesas/fsp/releases) にアクセスする。  
 2. GitHubページ内の `here` から e² studio の Windows用 インストーラ (setup_fsp_v6_6_0_e2s_v2026-07.exe) をダウンロードする。  
     <img alt="e² studio ダウンロードの画面" src="../images/r1_e2install_01.png" width=60%>  
 3. ダウンロードした `setup_fsp_v6_6_0_e2s_v2026-07.exe` を起動する。  
@@ -144,7 +142,7 @@
 [1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱された e² studio をインストールするため、この節では、ドライバをインストールしない。  
 
 ### 1.3 インストールできたことの確認
-本節では、 ツール・ドライバがインストールできたことの確認として、e² studio と Tera Term を起動する。  
+この節では、 ツール・ドライバがインストールできたことの確認として、e² studio と Tera Term を起動する。  
 
 #### 1.3.1 e² studio の起動
 この項では e² studio を起動する。
