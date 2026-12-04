@@ -36,23 +36,22 @@
 ---
 
 ## 0. 概要
-本書では、FPB-RA4E2を用いた組み込み開発の手順について記載する。<br>
+本書では、FPB-RA4E2を用いた組み込み開発の手順について記載する。  
 
 ### 0.1 この手順書でできること
 <!-- 読者がこの手順書を最後まで進めると何ができるようになるかを書く -->
-本書は、FPB-RA4E2を用いた組み込み開発を行う研修生向けに作られており、これを読んだ研修生が下記の要項を達成できることを目的とする。<br>
- - FPB-RA4E2 を用いる開発環境の構築
- - e² studio と Tera Term を用いた開発手順の理解
+本書は、FPB-RA4E2を用いた組み込み開発を行う研修生向けに作成しており、次ができることを目的としている。  
+ -  FPB-RA4E2 を用いる開発環境の構築
+ -  FPB-RA4E2 の接続
+ -  プログラムの実装とデバッグの実行
 
 ### 0.2 必要な機材
 本手順書で使用する機材を次に示す。  
 
 | 品名 | 数量 | 備考 |
 | :- | :- | :- |
-| FPB-RA4E2 | 1人1台 | - |
-| microB-USB変換ケーブル | 1人1台 | データ通信対応 |
-| CH340E USBシリアル変換モジュール | 1人1台 | 必要に応じて使用する |
-| ジャンパワイヤ(オス-メス) | - | 必要に応じて使用する |
+| FPB-RA4E2 | 1台 | - |
+| microB-USB変換ケーブル | 1本 | データ通信対応 |
 
 ### 0.3 前提知識・事前準備
 <!-- 既存の Git/GitHub 運用・Redmine 運用を参考に、前提とする知識と準備を書く -->
@@ -60,12 +59,12 @@
 
 | 用語 | 概要 |
 | :- | :- |
-| マイコン | CPUやメモリ、入出力を1つにまとめた小型コンピュータ |
 | FPB-RA4E2 | ルネサス エレクトロニクスが開発した RA4E2(32ビットマイクロコントローラ) を搭載した FPB |
-| FPB(Fast Prototyping Board) | プロトタイピング用ボード<br>ルネサス エレクトロニクスなどのマイコンを手軽に試すことができる |
+| FPB(Fast Prototyping Board) | プロトタイピング用ボード <br> ルネサス エレクトロニクスなどのマイコンを手軽に試すことができる |
 | FSP(Flexible Software Package) | ルネサス製マイコン・マイクロプロセッサを用いた組み込みシステム開発向けのソフトウェアパッケージ |
-| e² studio | ルネサス エレクトロニクス社提供のルネサスマイコン用統合開発環境(IDE) |
+| e² studio | ルネサス エレクトロニクス社提供のルネサスマイコン用統合開発環境 (IDE) |
 | Tera Term | Windows向けの無料・オープンソースのターミナルエミュレータ |
+| RTOS(リアルタイムOS) | 決められた時間内に処理を確実に終えること (リアルタイム性) を重視して設計されたOS |
 
 ---
 
@@ -319,157 +318,161 @@
 
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
-
+この章では、 RTOS を導入しない題材を実装する。  
+題材1から題材4について、プロジェクトの FSP の設定、コーディング、書き込みの手順を以下で示す。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
 <!-- 各題材の節は「作るもの → 配線 → プログラム → ビルドと書込み → 動作確認」の順で書く -->
 
 ### 4.1 題材1:LED点滅
-この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
+この節では、500msごとにLEDを点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
-5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
     ```c
-    bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
-
-    while(1)
+    void hal_entry(void)
     {
-        // LED1のON,OFFを反転する
-        led_state ^= 1;
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+        bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
 
-        // 500ms待機する
-        R_BSP_SoftwareDelay(500, BSP_DELAY_UNITS_MILLISECONDS);
-    }
+        while(1)
+        {
+            // LED(LED1)のON,OFFを反転する
+            led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+
+            // 500ms待機する
+            R_BSP_SoftwareDelay(500, BSP_DELAY_UNITS_MILLISECONDS);
+        }
+
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
 6.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-7.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-8.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-9.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+7.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ### 4.2 題材2:ボタン入力
 この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
-6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
     ```c
-    bsp_io_level_t sw_level;
-    bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
-
-    while(1)
+    void hal_entry(void)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        bsp_io_level_t sw_level;
+        bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
 
-        // SW1が押下されているときにled_stateを点灯状態にする。
-        led_state = (sw_level == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+        while(1)
+        {
+            // スイッチ(SW1)のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
 
-        // LED1の状態を更新する
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
-    }
+            // スイッチ(SW1)が押下されているときにled_stateを点灯状態にする
+            led_state = (sw_level == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+
+            // LED(LED1)の状態を更新する
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+        }
+
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
 7.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-8.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-9.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-10. デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+8.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のスイッチを押している間、LEDが点灯していれば成功
 
 ### 4.3 題材3:UART出力
 
 この節では、スイッチを押した回数を数えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
 5.   ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
     <img src="../images/r2_fsp_config_06.png" width=60%>
 6.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-7.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+7.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 8.  エディターにて ` hal_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
+    #include "hal_data.h"
     #include <stdio.h>
     ```
-9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
     ```c
-    bsp_io_level_t sw_level;
-    bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
-    uint16_t sw1_press_count = 0;
-    char sw1_press_count_str[8];
-    
-    R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
-
-    while(1)
+    void hal_entry(void)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        bsp_io_level_t sw_level;
+        bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
+        uint16_t sw1_press_count = 0;
+        char sw1_press_count_str[8];
 
-        // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
-        if (sw_level == BSP_IO_LEVEL_LOW)
+        R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
+
+        while(1)
         {
-            if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+            // スイッチ(SW1)のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+
+            // スイッチ(SW1)のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
+            if (sw_level == BSP_IO_LEVEL_LOW)
             {
-                snprintf(sw1_press_count_str, sizeof(sw1_press_count_str), "%d\r\n", ++sw1_press_count);
-                R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+                {
+                    snprintf(sw1_press_count_str, sizeof(sw1_press_count_str), "%d\r\n", ++sw1_press_count);
+                    R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                }
             }
+
+            // スイッチ(SW1)のピン状態を直前の状態として保存
+            previous_sw1_level = sw_level;
         }
 
-        // SW1のピン状態を直前の状態として保存
-        previous_sw1_level = sw_level;
-    }
+        /* Wake up 2nd core if this is first core and we are inside a multicore project. */
     ```
 10. 上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-11.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-12.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-13.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+11.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 4.4 題材4:タイマ割込み
 
-この節では、スイッチを押した回数を数えるプログラムを実装する。  
+この節では、タイマ割り込みを使用して500msごとにLEDを点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
 5.   ` Timers `  >  ` Timer, General PWM(r_gpt) ` を選択することで、スレッドに GPT モジュールを追加する。  
@@ -490,76 +493,91 @@
         <img src="../images/r2_fsp_config_08.png" width=60%>
 8.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
-9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで選択する。  
+9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
-10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。
+10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。  
+    なお、 ` timer_callback ` 関数は自動生成されたコードから呼び出されるので、呼び出し部分を記述する必要はない。  
     ```c
     void timer_callback(timer_callback_args_t * p_args)
     {
         FSP_PARAMETER_NOT_USED(p_args);
 
-        // LED1の状態を読み取る
+        // LED(LED1)の状態を読み取る
         bsp_io_level_t led_state;
         R_IOPORT_PinRead(&g_ioport_ctrl, LED1, &led_state);
 
-        // LED1のON,OFFを反転する
+        // LED(LED1)のON,OFFを反転する
         R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state^1);
 
         return;
     }
-    ```
-11.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
-    ```c
-    // GPTを起動する
-    R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
-    R_GPT_Start(&g_timer0_ctrl);
 
-    while(1);
+    /*******************************************************************************************************************//**
+     * main() is generated by the RA Configuration editor and is used to generate threads if an RTOS is used.  This function
+     * is called by main() when no RTOS is used.
+     **********************************************************************************************************************/
     ```
+11.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
+        ```c
+        void hal_entry(void)
+        {
+            // GPTを起動する
+            R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
+            R_GPT_Start(&g_timer0_ctrl);
+
+            // 割り込みがあるまで何もせず待機する
+            while(1);
+
+            /* Wake up 2nd core if this is first core and we are inside a multicore project. */
+        ```
 12.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-13.   上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-14.   デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-15.   デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+13.   [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
-この章では、 FreeRTOS を導入した題材を実装する。
+この章では、 FreeRTOS を導入した題材を実装する。  
+
+FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導入・設定](#51-freertosの導入設定)で示す。  
+
+題材5から題材6について、プロジェクトの FSP の設定、コーディング、書き込みの手順を[5.2 題材5:複数タスク](#52-題材5複数タスク)、[5.3 題材6:タスク間通信](#53-題材6タスク間通信)で示す。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
 ### 5.1 FreeRTOSの導入・設定
 この節では、 FreeRTOS を導入したプロジェクトを作成する。
-1. プロジェクト作成ウィザードの ` Build Artifact and RTOS Selection ` ページにて、 ` RTOS Selection ` の項目を ` FreeRTOS ` に設定する。
-2. その他の項目を新規プロジェクトの作成と同じに設定する。
-3. プロジェクト作成ウィザードを終了する。
-> 確認：生成された configuration.xml ファイルをクリックし、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。
+1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順1から手順9に従い、新規プロジェクト作成を進める。
+2. RTOS 選択の画面にて、 ` FreeRTOS ` を選択する。  
+    <img src="../images/r3_FreeRTOS_project_01.png" width=60%>
+3.  ` 次へ ` を押下する。  
+    <img src="../images/r3_FreeRTOS_project_02.png" width=60%>
+4. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順11から手順12に従い、新規プロジェクト作成を終了する。
+> 確認：生成された configuration.xml ファイルを開き、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。
 
 ### 5.2 題材5:複数タスク
 この節では、 LED を点滅させるタスクとボタンを押した回数を数えるタスクを同時に動かすプログラムを FreeRTOS で実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
-5.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
+5.   ` Threads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
     <img src="../images/r3_fsp_config_06.png" width=60%>
-6.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+6.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
     <img src="../images/r3_fsp_config_08.png" width=60%>
-7.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+7.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | sw_thread |
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-8.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
-9.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
+9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | led_thread |
@@ -574,95 +592,103 @@
     <img src="../images/r3_fsp_config_13.png" width=60%>
 13. ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_14.png" width=60%>
-14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
+14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
 15. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
+    #include "sw_thread.h"
     #include <stdio.h>
     ```
-16. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
+16. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数を次のように書き換える。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    bsp_io_level_t sw_level;
-    bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
-    uint16_t sw1_press_count = 0;
-    char sw1_press_count_str [8];
-
-    R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
-
-    while(1)
+    /* SW Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void sw_thread_entry(void *pvParameters)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
-        if (sw_level == BSP_IO_LEVEL_LOW)
+        bsp_io_level_t sw_level;
+        bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
+        uint16_t sw1_press_count = 0;
+        char sw1_press_count_str [8];
+
+        R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
+
+        while(1)
         {
-            if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+            // スイッチ(SW1)のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+
+            // スイッチ(SW1)のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
+            if (sw_level == BSP_IO_LEVEL_LOW)
             {
-                snprintf(sw1_press_count_str,sizeof(sw1_press_count_str),"%d\r\n",++sw1_press_count);
-                R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+                {
+                    snprintf(sw1_press_count_str, sizeof(sw1_press_count_str), "%d\r\n", ++sw1_press_count);
+                    R_SCI_UART_Write(&g_uart0_ctrl, (const uint8_t *)sw1_press_count_str, strlen(sw1_press_count_str));
+                }
             }
+
+            // スイッチ(SW1)のピン状態を直前の状態として保存
+            previous_sw1_level = sw_level;
+
+            // 10msタスクを待ち状態にする
+            vTaskDelay(pdMS_TO_TICKS(10));
         }
-
-        // SW1のピン状態を直前の状態として保存
-        previous_sw1_level = sw_level;
-
-        // 10msタスクを待ち状態にする
-        vTaskDelay(pdMS_TO_TICKS(10));
     }
     ```
-17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
+17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。
 18. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
-
-    while (1)
+    /* LED Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void led_thread_entry(void *pvParameters)
     {
-        // LEDのON,OFFを切り替える
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state ^= 1);
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // 500msタスクを待ち状態にする
-        vTaskDelay (pdMS_TO_TICKS(500));
+        bsp_io_level_t led_state = BSP_IO_LEVEL_LOW;
+
+        while (1)
+        {
+            // LED(LED1)のON,OFFを切り替える
+            led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+
+            // 500msタスクを待ち状態にする
+            vTaskDelay (pdMS_TO_TICKS(500));
+        }
     }
     ```
 19.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r3_build_project_01.png" width=60%>
-20.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r3_write_and_debug_01.png" width=60%>
-21.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r3_write_and_debug_02.png" width=60%>
-22.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r3_write_and_debug_03.png" width=60%>
+20.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していて、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 5.3 題材6:タスク間通信
 この節では、LEDの点滅速度をボタンを押して切り替えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで選択する。  
+
+1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLED1が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてSW1が接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
-5.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
+5.   ` Threads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
     <img src="../images/r3_fsp_config_06.png" width=60%>
-6.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+6.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
     <img src="../images/r3_fsp_config_08.png" width=60%>
-7.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+7.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | sw_thread |
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-8.   ` Treads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
-9.   ` プロパティー ` タブにて ` Tread ` の ` Symbol ` と ` Name ` を次のように設定する。  
+8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
+9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
         | Symbol | led_thread |
@@ -683,83 +709,168 @@
         <img src="../images/r3_fsp_config_17.png" width=60%>
 13.  ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_18.png" width=60%>
-14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで選択する。
-15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
+14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
+15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数を次のように書き換える。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    bsp_io_level_t sw_level;
-    bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
-    uint8_t blink_mode = 0;
-
-    while (1)
+    /* SW Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void sw_thread_entry(void *pvParameters)
     {
-        // SW1のピン状態を取得する
-        R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときに点滅モードを切り替える
-        if (sw_level == BSP_IO_LEVEL_LOW)
+        bsp_io_level_t sw_level;
+        bsp_io_level_t previous_sw1_level = BSP_IO_LEVEL_HIGH;
+        uint8_t blink_mode = 0;
+
+        while (1)
         {
-            if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+            // スイッチ(SW1)のピン状態を取得する
+            R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
+
+            // スイッチ(SW1)のピン状態が「押されていない」状態から「押されている」状態に変わったときに点滅モードを切り替える
+            if (sw_level == BSP_IO_LEVEL_LOW)
             {
-                blink_mode ^= 1;
+                if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
+                {
+                    blink_mode = (blink_mode == 0 ? 1 : 0);
+                }
             }
+
+            // キューに点滅モード状態を渡す
+            xQueueOverwrite(g_blink_mode_queue, &blink_mode);
+
+            // スイッチ(SW1)のピン状態を直前の状態として保存する
+            previous_sw1_level = sw_level;
+
+            // 10msタスクを待ち状態にする
+            vTaskDelay (pdMS_TO_TICKS(10));
         }
-
-        // キューに点滅モード状態を渡す
-        xQueueOverwrite(g_blink_mode_queue, &blink_mode);
-
-        // SW1のピン状態を直前の状態として保存
-        previous_sw1_level = sw_level;
-
-        // 10msタスクを待ち状態にする
-        vTaskDelay (pdMS_TO_TICKS(10));
     }
     ```
-16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで選択する。
-17. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数内に次のコードを記入する。
+16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。
+17. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数を次のように書き換える。
     ```c
-    FSP_PARAMETER_NOT_USED (pvParameters);
-
-    uint8_t led_state = BSP_IO_LEVEL_LOW;
-    uint8_t blink_mode = 0;
-    uint16_t wait_time = 50;
-    uint16_t loop_count = wait_time;
-
-    while (1)
+    /* LED Thread entry function */
+    /* pvParameters contains TaskHandle_t */
+    void led_thread_entry(void *pvParameters)
     {
-        // キューから取得した点滅モード状態によってwait_timeを変更する
-        if (xQueueReceive(g_blink_mode_queue, &blink_mode, portMAX_DELAY)
-            == pdPASS)
-        {
-            wait_time = (blink_mode == 1 ? 10 : 50);
-        }
+        FSP_PARAMETER_NOT_USED (pvParameters);
 
-        // loop_countが0になるたびにLEDのON,OFFを切り替える
-        if (--loop_count <= 0)
+        uint8_t led_state = BSP_IO_LEVEL_LOW;
+        uint8_t blink_mode = 0;
+        uint16_t wait_time = 50;
+        uint16_t loop_count = wait_time;
+
+        while (1)
         {
-            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state ^= 1);
-            loop_count = wait_time;
+            // キューから取得した点滅モード状態によってwait_timeを変更する
+            if (xQueueReceive(g_blink_mode_queue, &blink_mode, portMAX_DELAY)
+                == pdPASS)
+            {
+                wait_time = (blink_mode == 1 ? 10 : 50);
+            }
+
+            // loop_countが0になるたびにLED(LED1)のON,OFFを切り替える
+            if (--loop_count <= 0)
+            {
+                led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
+                R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
+                loop_count = wait_time;
+            }
         }
     }
     ```
 18.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r3_build_project_01.png" width=60%>
-19.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r3_write_and_debug_01.png" width=60%>
-20. デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r3_write_and_debug_02.png" width=60%>
-21.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r3_write_and_debug_03.png" width=60%>
+19.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、スイッチを押すたびにマイコンボード上のLEDの点滅速度が500msと100msで切り替われば成功
 
 ## 6. デバッグ
+この章では、 JLink を使ってデバッグを行う方法について記載する。
 
 ### 6.1 デバッガの接続(配線図・写真)
+本ボードには JLink というデバッガが内蔵されているため、追加でデバッガを接続する必要はない。
+
 ### 6.2 デバッグの開始
+この節では、e² studio から JLink を使って、ビルド済みプロジェクトのデバッグを開始する。  
+
+1.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
+    <img src="../images/r3_write_and_debug_01.png" width=60%>
+2. デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
+    <img src="../images/r3_write_and_debug_02.png" width=60%>
+3.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、デバッグを開始する。  
+    <img src="../images/r3_write_and_debug_03.png" width=60%>
+4.  ` パースペクティブ切り替えの確認 ` ダイアログにて ` 切り替え ` ボタンを押下することで ` デバッグ・パースペクティブ ` に切り替える。  
+    <img src="../images/r3_write_and_debug_04.png" width=40%>
+5.  エントリポイント(ResetHandler 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 ` ボタンを押下、または ` F8 ` キーを押下することで次のエントリポイント(main 関数)までのデバッグを行う。  
+    <img src="../images/r3_write_and_debug_05.png" width=60%>
+6.  エントリポイント(main 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 ` ボタンを押下、または ` F8 ` キーを押下することで main 関数開始以降のデバッグを行う。  
+    <img src="../images/r3_write_and_debug_06.png" width=60%>
+
+> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。  
+> また、デバッグビューにて各スレッドで実行された関数を確認できる。  
+> <img src="../images/r3_write_and_debug_07.png" width=60%>
+
 ### 6.3 ブレークポイント・ステップ実行
+この節では、 e² studio から JLink を使って、デバッグ実行中のプログラムを任意の行でブレークし、各種ステップ実行を行う。  
+
+#### 6.3.1 ステップイン実行
+この項では、ブレークポイントを設定し、ステップイン実行を行う。  
+
+1.  エディターにて、ブレークしたい行の行番号の左列をダブルクリックすることで、ブレークポイントを設定する。  
+    <img src="../images/r3_break_step_01.png" width=60%>
+2.  ツールバーから ` ステップイン ` ボタンを押下、または ` F5 ` キーを押下することでステップイン実行を行う。  
+    <img src="../images/r3_break_step_02.png" width=60%>
+
+> 確認：関数呼び出し行で手順を行ったときに、現在の命令ポインターがその関数の内部を示していたら成功  
+> <img src="../images/r3_break_step_03.png" width=60%>
+
+#### 6.3.2 ステップオーバー実行
+この項では、デバッグ実行中のプログラムを任意の行でブレークし、ステップオーバー実行を行う。
+
+1.  エディターにて、ブレークしたい行の行番号の左列をダブルクリックすることで、ブレークポイントを設定する。  
+    <img src="../images/r3_break_step_01.png" width=60%>
+2.  ツールバーから ` ステップオーバー ` ボタンを押下、または ` F6 ` キーを押下することでステップイン実行を行う。  
+    <img src="../images/r3_break_step_04.png" width=60%>
+
+> 確認：関数呼び出し行で手順を行ったときに、現在の命令ポインターが呼び出し行の次の行を示していたら成功  
+> <img src="../images/r3_break_step_05.png" width=60%>
+
 ### 6.4 変数・メモリ・レジスタの確認
+この節では、デバッグ実行中の変数・メモリ・レジスタの状態を確認する。
+
+#### 6.4.1 変数の確認
+この項では、デバッグ実行中の変数の状態を確認する。
+
+1.  ` 変数ビュー ` を確認することで変数名と値を確認する。  
+    <img src="../images/r3_check_variable_01.png" width=60%>
+
+> 確認：題材6の ` led_thread_entry ` 関数内の変数 ` blink_mode ` 宣言箇所でブレークしたとき、変数ビューにて変数 ` blink_mode ` の値が ` 0 ` であることを確認できれば成功  
+> <img src="../images/r3_check_variable_02.png" width=60%>
+
+#### 6.4.2 メモリの確認
+この項では、デバッグ実行中のメモリの状態を確認する。
+
+1.  ` メモリービュー ` にて ` メモリー・モニターの追加 ` ボタンを押下する。  
+    <img src="../images/r3_check_memory_01.png" width=60%>
+2.  ` モニター・メモリー ` ダイアログに確認したい変数などのアドレスを入力する。  
+    <img src="../images/r3_check_memory_02.png" width=30%>
+3.  ` OK ` ボタンを押下することで ` モニター・メモリー ` ダイアログを閉じる。  
+    <img src="../images/r3_check_memory_03.png" width=30%>
+4.  ` メモリービュー ` にて、モニターしているアドレスのメモリ状態を確認する。  
+    <img src="../images/r3_check_memory_04.png" width=60%>
+
+> 確認：題材6の ` led_thread_entry ` 関数内の変数 ` blink_mode ` 宣言箇所でブレークしている状態で ` メモリービュー ` にて変数 ` &blink_mode ` を追加したときに、そのアドレスのメモリ状態が ` 00 ` であることを確認できれば成功
+
+#### 6.4.3 レジスタの確認
+この項では、デバッグ実行中のレジスタの状態を確認する。
+
+1.  ` レジスタービュー ` にて ` 汎用レジスタ ` 項目をオープンすることでレジスタの状態を確認する。  
+    <img src="../images/r3_check_register_01.png" width=60%>
+
+> 確認：任意の行でブレークしている状態で、 ` レジスタービュー ` にて ` 汎用レジスタ ` 内の ` pc ` 項目の値が現在の命令ポインターのアドレスと一致していれば成功  
+> <img src="../images/r3_check_register_02.png" width=60%>
 
 ## 7. トラブルシューティング
 
