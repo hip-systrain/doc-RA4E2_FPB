@@ -335,7 +335,7 @@
     <img src="../images/r2_fsp_config_03.png" width=60%>
 4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
-5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
     ```c
     void hal_entry(void)
     {
@@ -343,7 +343,7 @@
 
         while(1)
         {
-            // LED1のON,OFFを反転する
+            // LED(LED1)のON,OFFを反転する
             led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
             R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
 
@@ -373,7 +373,7 @@
     <img src="../images/r2_fsp_config_03.png" width=60%>
 5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
-6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
     ```c
     void hal_entry(void)
     {
@@ -382,13 +382,13 @@
 
         while(1)
         {
-            // SW1のピン状態を取得する
+            // スイッチ(SW1)のピン状態を取得する
             R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
 
-            // SW1が押下されているときにled_stateを点灯状態にする。
+            // スイッチ(SW1)が押下されているときにled_stateを点灯状態にする
             led_state = (sw_level == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
 
-            // LED1の状態を更新する
+            // LED(LED1)の状態を更新する
             R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
         }
 
@@ -424,7 +424,7 @@
     #include "hal_data.h"
     #include <stdio.h>
     ```
-9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+9.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
     ```c
     void hal_entry(void)
     {
@@ -437,10 +437,10 @@
 
         while(1)
         {
-            // SW1のピン状態を取得する
+            // スイッチ(SW1)のピン状態を取得する
             R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
 
-            // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
+            // スイッチ(SW1)のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
             if (sw_level == BSP_IO_LEVEL_LOW)
             {
                 if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
@@ -450,7 +450,7 @@
                 }
             }
 
-            // SW1のピン状態を直前の状態として保存
+            // スイッチ(SW1)のピン状態を直前の状態として保存
             previous_sw1_level = sw_level;
         }
 
@@ -495,17 +495,18 @@
     <img src="../images/r2_fsp_config_03.png" width=60%>
 9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
-10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。
+10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。  
+    なお、 ` timer_callback ` 関数は自動生成されたコードから呼び出されるので、呼び出し部分を記述する必要はない。  
     ```c
     void timer_callback(timer_callback_args_t * p_args)
     {
         FSP_PARAMETER_NOT_USED(p_args);
 
-        // LED1の状態を読み取る
+        // LED(LED1)の状態を読み取る
         bsp_io_level_t led_state;
         R_IOPORT_PinRead(&g_ioport_ctrl, LED1, &led_state);
 
-        // LED1のON,OFFを反転する
+        // LED(LED1)のON,OFFを反転する
         R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state^1);
 
         return;
@@ -516,7 +517,7 @@
      * is called by main() when no RTOS is used.
      **********************************************************************************************************************/
     ```
-11.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
+11.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。
         ```c
         void hal_entry(void)
         {
@@ -524,13 +525,14 @@
             R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
             R_GPT_Start(&g_timer0_ctrl);
 
+            // 割り込みがあるまで何もせず待機する
             while(1);
 
             /* Wake up 2nd core if this is first core and we are inside a multicore project. */
         ```
-13.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+12.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-14.   [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
+13.   [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
 > 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
@@ -596,7 +598,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     #include "sw_thread.h"
     #include <stdio.h>
     ```
-16. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
+16. エディターにて ` sw_thread_entry.c ` ファイルの ` sw_thread_entry ` 関数を次のように書き換える。
     ```c
     /* SW Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -613,10 +615,10 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
 
         while(1)
         {
-            // SW1のピン状態を取得する
+            // スイッチ(SW1)のピン状態を取得する
             R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
 
-            // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
+            // スイッチ(SW1)のピン状態が「押されていない」状態から「押されている」状態に変わったときにスイッチが押された回数を出力する
             if (sw_level == BSP_IO_LEVEL_LOW)
             {
                 if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
@@ -626,7 +628,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
                 }
             }
 
-            // SW1のピン状態を直前の状態として保存
+            // スイッチ(SW1)のピン状態を直前の状態として保存
             previous_sw1_level = sw_level;
 
             // 10msタスクを待ち状態にする
@@ -647,7 +649,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
 
         while (1)
         {
-            // LEDのON,OFFを切り替える
+            // LED(LED1)のON,OFFを切り替える
             led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
             R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state);
 
@@ -708,7 +710,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
 13.  ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_18.png" width=60%>
 14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
-15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数内に次のコードを記入する。
+15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数を次のように書き換える。
     ```c
     /* SW Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -722,10 +724,10 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
 
         while (1)
         {
-            // SW1のピン状態を取得する
+            // スイッチ(SW1)のピン状態を取得する
             R_IOPORT_PinRead(&g_ioport_ctrl, SW1, &sw_level);
 
-            // SW1のピン状態が「押されていない」状態から「押されている」状態に変わったときに点滅モードを切り替える
+            // スイッチ(SW1)のピン状態が「押されていない」状態から「押されている」状態に変わったときに点滅モードを切り替える
             if (sw_level == BSP_IO_LEVEL_LOW)
             {
                 if (previous_sw1_level == BSP_IO_LEVEL_HIGH)
@@ -737,7 +739,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
             // キューに点滅モード状態を渡す
             xQueueOverwrite(g_blink_mode_queue, &blink_mode);
 
-            // SW1のピン状態を直前の状態として保存
+            // スイッチ(SW1)のピン状態を直前の状態として保存する
             previous_sw1_level = sw_level;
 
             // 10msタスクを待ち状態にする
@@ -746,7 +748,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     }
     ```
 16.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。
-17. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数内に次のコードを記入する。
+17. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数を次のように書き換える。
     ```c
     /* LED Thread entry function */
     /* pvParameters contains TaskHandle_t */
@@ -768,7 +770,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
                 wait_time = (blink_mode == 1 ? 10 : 50);
             }
 
-            // loop_countが0になるたびにLEDのON,OFFを切り替える
+            // loop_countが0になるたびにLED(LED1)のON,OFFを切り替える
             if (--loop_count <= 0)
             {
                 led_state = (led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
