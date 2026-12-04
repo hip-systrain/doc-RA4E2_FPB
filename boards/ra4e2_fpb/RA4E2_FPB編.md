@@ -169,23 +169,16 @@
 <img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
-この章では、シリアル通信によって FPB-RA4E2 を動作させる手順について記載する。  
+この章では、 FPB-RA4E2 を用いてシリアル通信を行う。  
 
 ### 2.1 使用するツールと接続方法
 この節では、 FPB-RA4E2 を PC に接続する。  
-
-#### 2.1.1 使用ツール一覧
-この項では、シリアル通信、および動作確認に使用するツールを示す。  
- - Tera Term  
- - e² studio  
-
-#### 2.1.2 接続方法
-この項では、FPB-RA4E2 を PC に接続する。  
-
-1. 変換ケーブルの microB 端子を FPB-RA4E2 に接続する。  
-    <img alt="マイコン接続の画面" src="../images/r1_mcconnect_01.jpg" width=30%>  
-2. 変換ケーブルの USB 端子を PC に接続する。  
-    <img alt="PC 接続の画面" src="../images/r1_mcconnect_02.jpg" width=30%>  
+使用するツールと接続方法を次に示す。 
+ - ツール 
+   - Tera Term  
+   - e² studio  
+ - 接続方法
+   - microB-USB変換ケーブルで FPB-RA4E2 と PC とを接続する
 > 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (<接続したポート名>)` があれば成功  
 <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
@@ -205,7 +198,7 @@
     <img alt="数値変更の画面" src="..\images\r1_ttsetserial_05.png" width=50%>  
 7.  `OK` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_ttsetserial_06.png" width=50%>  
-> 確認：[2.3 動作確認](#23-動作確認)にてテストコードが実行できれば成功
+> 確認：[2.3 動作確認](#23-動作確認)にてテストコードが実行できれば成功  
 
 ### 2.3 動作確認
 この節では、動作確認として e² studio を用いてテストコードを実行する。  
