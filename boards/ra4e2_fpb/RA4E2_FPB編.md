@@ -251,30 +251,35 @@
 
 ### 3.1 新規プロジェクトの作成
 この節では、RTOSなしの新規プロジェクトを作成する。  
-1. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
+1.  e² studio を起動する。  
+2.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
+    <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=40%>  
+3.  `起動` を押下する。  
+    <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=40%>  
+4. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
     <img alt="ファイル作成開始の画面" src="../images/r1_e2newproject_01.png" width=60%>  
-2.  `Renesas RA C/C++ Project` を選択する。  
+5.  `Renesas RA C/C++ Project` を選択する。  
     <img alt="テンプレ選択の画面" src="../images/r1_e2newproject_02.png" width=60%>  
-3.  `次へ` を押下する。  
+6.  `次へ` を押下する。  
     <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=60%>  
-4.  `Project name` を記入する。  
+7.  `Project name` を記入する。  
     > 注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。  
     <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=60%>  
-5.  `次へ` を押下する。  
-    <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
-6.  `Device Selection` の `Board` を `FPB-RA4E2` に設定する。  
-    <img alt="ボード選択の画面" src="../images/r1_e2newproject_06.png" width=60%>  
-7.  `次へ` を押下する。  
-    <img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=60%>  
 8.  `次へ` を押下する。  
+    <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
+9.  `Device Selection` の `Board` を `FPB-RA4E2` に設定する。  
+    <img alt="ボード選択の画面" src="../images/r1_e2newproject_06.png" width=60%>  
+10. `次へ` を押下する。  
+    <img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=60%>  
+11. `次へ` を押下する。  
     <img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=60%>  
-9.  `次へ` を押下する。  
+12. `次へ` を押下する。  
     <img alt="プロジェクトタイプ選択次への画面" src="../images/r1_e2newproject_09.png" width=60%>  
-10.  `次へ` を押下する。  
+13.  `次へ` を押下する。  
     <img alt="RTOS選択の画面" src="../images/r1_e2newproject_10.png" width=60%>  
-11.  `Bare Metal - minimal` を選択する。  
+14.  `Bare Metal - minimal` を選択する。  
     <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
-12.  `終了` を押下する。  
+15.  `終了` を押下する。  
     <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
 > 確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
 <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
