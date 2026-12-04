@@ -357,7 +357,7 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 7.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
+> 確認：マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ### 4.2 題材2:ボタン入力
 この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
@@ -398,7 +398,7 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 8.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボード上のスイッチを押している間、LEDが点灯していれば成功
+> 確認：マイコンボード上のスイッチを押している間、LEDが点灯していれば成功
 
 ### 4.3 題材3:UART出力
 
@@ -460,7 +460,7 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 11.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、 Tera Term の画面にスイッチを押した回数が表示されれば成功
+> 確認： Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 4.4 題材4:タイマ割込み
 
@@ -476,21 +476,21 @@
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
 5.   ` Timers `  >  ` Timer, General PWM(r_gpt) ` を選択することで、スレッドに GPT モジュールを追加する。  
-    <img src="../images/r2_fsp_config_06.png" width=60%>
+    <img src="../images/r2_fsp_config_07.png" width=60%>
 6.   ` プロパティー ` タブにて ` General ` 内の項目を次のように設定する。
         | 項目 | 内容 |
         |--|--|
         | Period | 500 |
         | Period Unit | Miliseconds |
 
-        <img src="../images/r2_fsp_config_07.png" width=60%>
+        <img src="../images/r2_fsp_config_08.png" width=60%>
 7.   ` プロパティー ` タブにて ` Interrupts ` 内の項目を次のように設定する。
         | 項目 | 内容 |
         |--|--|
         | Callback | timer_callback |
         | Overflow/Crest Interrupt Priority | Priority 2 |
 
-        <img src="../images/r2_fsp_config_08.png" width=60%>
+        <img src="../images/r2_fsp_config_09.png" width=60%>
 8.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
 9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
@@ -534,7 +534,7 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 13.   [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
+> 確認：マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 この章では、 FreeRTOS を導入した題材を実装する。  
@@ -592,7 +592,8 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     <img src="../images/r3_fsp_config_13.png" width=60%>
 13. ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r3_fsp_config_14.png" width=60%>
-14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
+14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。  
+    このファイルはスイッチについてのスレッドを扱うファイルである。  
 15. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。
     ```c
     #include "sw_thread.h"
@@ -636,7 +637,8 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
         }
     }
     ```
-17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。
+17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。  
+    このファイルはLEDについてのスレッドを扱うファイルである。  
 18. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
     ```c
     /* LED Thread entry function */
@@ -662,7 +664,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     <img src="../images/r3_build_project_01.png" width=60%>
 20.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していて、 Tera Term の画面にスイッチを押した回数が表示されれば成功
+> 確認：マイコンボード上のLEDが500msごとに点滅していて、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 5.3 題材6:タスク間通信
 この節では、LEDの点滅速度をボタンを押して切り替えるプログラムを実装する。  
@@ -784,7 +786,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     <img src="../images/r3_build_project_01.png" width=60%>
 19.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、スイッチを押すたびにマイコンボード上のLEDの点滅速度が500msと100msで切り替われば成功
+> 確認：スイッチを押すたびにマイコンボード上のLEDの点滅速度が500msと100msで切り替われば成功
 
 ## 6. デバッグ
 この章では、 JLink を使ってデバッグを行う方法について記載する。
@@ -803,12 +805,12 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     <img src="../images/r3_write_and_debug_03.png" width=60%>
 4.  ` パースペクティブ切り替えの確認 ` ダイアログにて ` 切り替え ` ボタンを押下することで ` デバッグ・パースペクティブ ` に切り替える。  
     <img src="../images/r3_write_and_debug_04.png" width=40%>
-5.  エントリポイント(ResetHandler 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 ` ボタンを押下、または ` F8 ` キーを押下することで次のエントリポイント(main 関数)までのデバッグを行う。  
+5.  エントリポイント(ResetHandler 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 (F8キー) ` を押下することで次のエントリポイント(main 関数)までのデバッグを行う。  
     <img src="../images/r3_write_and_debug_05.png" width=60%>
-6.  エントリポイント(main 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 ` ボタンを押下、または ` F8 ` キーを押下することで main 関数開始以降のデバッグを行う。  
+6.  エントリポイント(main 関数)でデバッグが一時停止したのち、ツールバーから ` 再開 (F8キー) ` を押下することで main 関数開始以降のデバッグを行う。  
     <img src="../images/r3_write_and_debug_06.png" width=60%>
 
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。  
+> 確認：マイコンボードが期待通りに動作すれば成功。  
 > また、デバッグビューにて各スレッドで実行された関数を確認できる。  
 > <img src="../images/r3_write_and_debug_07.png" width=60%>
 
