@@ -186,16 +186,16 @@
     <img alt="マイコン接続の画面" src="../images/r1_mcconnect_01.jpg" width=30%>  
 2. 変換ケーブルの USB 端子を PC に接続する。  
     <img alt="PC 接続の画面" src="../images/r1_mcconnect_02.jpg" width=30%>  
-> 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (COM4)` があれば成功  
+> 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (<接続したポート名>)` があれば成功  
 <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
 ### 2.2 通信設定(ポート、ボーレートなど)
-この節では、 Tera Term に対し FPB-RA4E2 のシリアル通信の設定をする。   
+この節では、 Tera Term にて FPB-RA4E2 の通信設定をする。  
 
 1. Tera Term を起動する。  
 2.  `シリアル通信` を選択する。  
     <img alt="通信形式指定の画面" src="..\images\r1_ttsetserial_01.png" width=30%>  
-3.  `COM4: USB シリアル デバイス (COM4)` を選択する。  
+3.  `COM4: USB シリアル デバイス (<接続したポート名>)` を選択する。  
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_02.png" width=30%>  
 4.  `OK` を押下する。  
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_03.png" width=30%>  
@@ -208,10 +208,9 @@
 > 確認：[2.3 動作確認](#23-動作確認)にてテストコードが実行できれば成功
 
 ### 2.3 動作確認
-この節では、動作確認として e² studio を用いてテストコードを実行する。   
+この節では、動作確認として e² studio を用いてテストコードを実行する。  
 
 1.  [GitHub](https://github.com/hip-systrain/doc-RA4E2_FPB) から `test_uart.zip` をダウンロードする。  
-    <img alt="プロジェクトダウンロードの画面" src="..\images\r1_testuart_01.png" width=50%>  
 2.  e² studio を起動する。  
 3. メニューから `ファイル(F)` > `インポート(I)` を選択することでインポートウィザードを開く。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_02.png" width=50%>  
@@ -223,26 +222,15 @@
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_05.png" width=30%>  
 7.   `参照(R)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_06.png" width=30%>  
-8.  ダウンロードフォルダ内の `test.zip` を選択する。  
+8. ダウンロードした `test.zip` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_07.png" width=50%>  
 9.   `開く(O)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_08.png" width=50%>  
 10.  `終了(F)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
-11. プロジェクト・エクスプローラーから `test_uert` を選択する。  
+11. [6.2 デバッグの開始](#62-デバッグの開始)に従い、`test_uert` に対して手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_10.png" width=50%>  
-12. メニューから `プロジェクト(P)` > `プロジェクトのビルド(B)` を選択することでプロジェクトをビルドする。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_11.png" width=50%>  
-13. メニューから `実行(R)` > `デバッグの構成(B)...` を選択することでデバッグの構成ウィザードを開く。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_12.png" width=50%>  
-14.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_13.png" width=50%>  
-15.  デバッグの構成ウィザード下部の `デバッグ(D)` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_14.png" width=50%>  
-16.  `切り替え` を押下する。  
-    <img alt="パースペクティブの画面" src="..\images\r1_testuart_15.png" width=50%>  
-17.  `ステップオーバー(F6)` を押下し `entry 関数` の処理に入る。  
-    <img alt="デバッグ中の画面" src="..\images\r1_testuart_16.png" width=50%>  
+
 > 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
 <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
