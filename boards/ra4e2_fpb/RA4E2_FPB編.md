@@ -319,13 +319,15 @@
 
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
-この章では、 RTOS を導入しない題材を実装する。
+この章では、 RTOS を導入しない題材を実装する。  
+プロジェクトの FSP の設定、コーディング、書き込みの手順を以下で示す。  
+また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
 <!-- 各題材の節は「作るもの → 配線 → プログラム → ビルドと書込み → 動作確認」の順で書く -->
 
 ### 4.1 題材1:LED点滅
 この節では、500msごとにLEDを点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
@@ -350,25 +352,20 @@
     ```
 6.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-7.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-8.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-9.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+7.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
 > 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
 ### 4.2 題材2:ボタン入力
 この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
 5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
@@ -392,12 +389,7 @@
     ```
 7.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-8.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-9.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-10. デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+8.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
 > 確認：デバッグを続け、マイコンボード上のスイッチを押している間、LEDが点灯していれば成功
 
@@ -405,13 +397,13 @@
 
 この節では、スイッチを押した回数を数えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
 5.   ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
@@ -454,12 +446,7 @@
     ```
 10. 上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-11.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-12.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-13.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+11.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
 > 確認：デバッグを続け、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
@@ -467,13 +454,13 @@
 
 この節では、タイマ割り込みを使用して500msごとにLEDを点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
 5.   ` Timers `  >  ` Timer, General PWM(r_gpt) ` を選択することで、スレッドに GPT モジュールを追加する。  
@@ -513,21 +500,16 @@
     }
     ```
 11.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数内に次のコードを記入する。
-    ```c
-    // GPTを起動する
-    R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
-    R_GPT_Start(&g_timer0_ctrl);
+        ```c
+        // GPTを起動する
+        R_GPT_Open(&g_timer0_ctrl, &g_timer0_cfg);
+        R_GPT_Start(&g_timer0_ctrl);
 
-    while(1);
-    ```
-12.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
+        while(1);
+        ```
+13.   上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r2_build_project_01.png" width=60%>
-13.   上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r2_write_and_debug_01.png" width=60%>
-14.   デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r2_write_and_debug_02.png" width=60%>
-15.   デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r2_write_and_debug_03.png" width=60%>
+14.   [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
 > 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していれば成功
 
@@ -537,22 +519,22 @@
 この節では、 FreeRTOS を導入したプロジェクトを作成する。
 1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順1から手順9に従い、新規プロジェクト作成を進める。
 2. RTOS 選択の画面にて、 ` FreeRTOS ` を選択する。  
-
+    <img src="../images/r3_FreeRTOS_project_01.png" width=60%>
 3.  ` 次へ ` を押下する。  
-
-4. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順11から手順12に従い、新規プロジェクトを作成を終了する。
+    <img src="../images/r3_FreeRTOS_project_02.png" width=60%>
+4. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順11から手順12に従い、新規プロジェクト作成を終了する。
 > 確認：生成された configuration.xml ファイルを開き、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。
 
 ### 5.2 題材5:複数タスク
 この節では、 LED を点滅させるタスクとボタンを押した回数を数えるタスクを同時に動かすプログラムを FreeRTOS で実装する。  
 なお、本ボードでは配線の必要はない。  
-また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
 5.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
@@ -638,25 +620,20 @@
     ```
 19.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r3_build_project_01.png" width=60%>
-20.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r3_write_and_debug_01.png" width=60%>
-21.  デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r3_write_and_debug_02.png" width=60%>
-22.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r3_write_and_debug_03.png" width=60%>
+20.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、マイコンボード上のLEDが500msごとに点滅していて、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 5.3 題材6:タスク間通信
 この節では、LEDの点滅速度をボタンを押して切り替えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
-また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
+
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
 2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
-    <img src="../images/r2_fsp_config_19.png" width=60%>
+    <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
 5.   ` Treads ` ペインの ` Remove ` ボタンを押下することで ` New Thread ` を削除する。  
@@ -754,20 +731,15 @@
     ```
 18.  上部リボンから ` プロジェクト(P) `  >  ` プロジェクトのビルド(B) ` を選択することでプロジェクトをビルドする。  
     <img src="../images/r3_build_project_01.png" width=60%>
-19.  上部リボンから ` 実行(R) `  >  ` デバッグの構成(B)… ` を選択することでデバッグの構成ウィザードを開く。  
-    <img src="../images/r3_write_and_debug_01.png" width=60%>
-20. デバッグの構成ウィザードのツリーから現在のプロジェクトを選択する。  
-    <img src="../images/r3_write_and_debug_02.png" width=60%>
-21.  デバッグの構成ウィザード下部の ` デバッグ(D) ` を押下することで、コードの書き込みとデバッグを開始する。  
-    <img src="../images/r3_write_and_debug_03.png" width=60%>
+19.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：デバッグを続け、マイコンボードが期待通りに動作すれば成功。
+> 確認：デバッグを続け、スイッチを押すたびにマイコンボード上のLEDの点滅速度が500msと100msで切り替われば成功
 
 ## 6. デバッグ
 この章では、 JLink を使ってデバッグを行う方法について記載する。
 
 ### 6.1 デバッガの接続(配線図・写真)
-本ボードにはデバッガが内蔵されているため、追加で接続する必要はない。
+本ボードには JLink というデバッガが内蔵されているため、追加でデバッガを接続する必要はない。
 
 ### 6.2 デバッグの開始
 この節では、e² studio から JLink を使って、ビルド済みプロジェクトのデバッグを開始する。  
