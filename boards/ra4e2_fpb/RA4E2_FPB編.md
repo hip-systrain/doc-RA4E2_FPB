@@ -225,7 +225,7 @@
 11. [6.2 デバッグの開始](#62-デバッグの開始)に従い、`test_uert` に対して手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_10.png" width=50%>  
 
-> 確認：デバッグ後、 Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
+> 確認： Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
 <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
 ## 3. プロジェクト作成
