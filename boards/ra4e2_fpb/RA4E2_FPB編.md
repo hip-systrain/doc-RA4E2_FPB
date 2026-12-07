@@ -208,15 +208,15 @@
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_02.png" width=50%>  
 4.  `一般` > `既存プロジェクトをワークスペースへ` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_03.png" width=30%>  
-5.   `次へ(N)` を押下する。  
+5.  `次へ(N)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_04.png" width=30%>  
-6.   `アーカイブ・ファイルの選択` を選択する。  
+6.  `アーカイブ・ファイルの選択` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_05.png" width=30%>  
-7.   `参照(R)` を押下する。  
+7.  `参照(R)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_06.png" width=30%>  
-8. ダウンロードした `test.zip` を選択する。  
+8.  `test_uart.zip` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_07.png" width=50%>  
-9.   `開く(O)` を押下する。  
+9.  `開く(O)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_08.png" width=50%>  
 10.  `終了(F)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
