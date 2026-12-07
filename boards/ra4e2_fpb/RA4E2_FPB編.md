@@ -507,7 +507,7 @@
         R_IOPORT_PinRead(&g_ioport_ctrl, LED1, &led_state);
 
         // LED(LED1)のON,OFFを反転する
-        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state^1);
+        R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_state == BSP_IO_LEVEL_LOW ? BSP_IO_LEVEL_HIGH : BSP_IO_LEVEL_LOW);
 
         return;
     }
