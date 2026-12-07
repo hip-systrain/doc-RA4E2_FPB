@@ -169,8 +169,8 @@
 <img alt="Tera Term 起動後の画面" src="../images/r1_ttbootcheck_01.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
-この章では、 FPB-RA4E2 を用いてシリアル通信を行う。  
-
+シリアルターミナルとは、 RS‑232/UART などのシリアルポートを通じて機器と通信し、送受信データを表示・操作するためのソフトウェアである。
+この章では、本手順書でインストールした Tera Term をシリアルターミナルとして使う。
 ### 2.1 使用するツールと接続方法
 この節では、 FPB-RA4E2 を PC に接続する。  
 使用するツールを次に示す。 
@@ -184,12 +184,12 @@
 <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
 ### 2.2 通信設定(ポート、ボーレートなど)
-この節では、 Tera Term にて FPB-RA4E2 の通信設定をする。  
+この節では、 Tera Term にて FPB-RA4E2 とのシリアル通信の設定をする。  
 
 1. Tera Term を起動する。  
 2.  `シリアル通信` を選択する。  
     <img alt="通信形式指定の画面" src="..\images\r1_ttsetserial_01.png" width=30%>  
-3.  `COM4: USB シリアル デバイス (<接続したポート名>)` を選択する。  
+3. ボードに接続したシリアルデバイスを選択する。  
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_02.png" width=30%>  
 4.  `OK` を押下する。  
     <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_03.png" width=30%>  
