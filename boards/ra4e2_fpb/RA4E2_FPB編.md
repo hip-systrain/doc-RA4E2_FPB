@@ -29,7 +29,6 @@
 | 0.6 | 2026/11/30 | 鵜飼 康太 | 3章作成 |
 | 0.7 | 2026/12/02 | 中西 要 | 6章作成 |
 | 0.8 | 2026/12/03 | 鵜飼 康太 | 2章作成 |
-| 0.9 | 2026/12/04 | 鵜飼 康太 | 1章修正 |
 | 0.10 | 2026/12/04 | 鵜飼 康太 | 3章修正 |
 | 0.11 | 2026/12/04 | 鵜飼 康太 | 0章修正 |
 | 0.12 | 2026/12/07 | 中西 要 | 4章修正 |
@@ -37,6 +36,7 @@
 | 0.14 | 2026/12/07 | 鵜飼 康太 | 2章修正 |
 | 0.15 | 2026/12/07 | 鵜飼 康太 | 7章作成 |
 | 0.16 | 2026/12/07 | 中西 要 | 8章作成 |
+| 0.17 | 2026/12/07 | 鵜飼 康太 | 1章修正 |
 
 ---
 
@@ -75,13 +75,17 @@
 
 ## 1. 開発環境構築
 この章では FPB-RA4E2 の開発環境を構築する。  
-開発環境として用いるツールとドライバを以下の節で示す。  
-
-### 1.1 ツールのインストール
-この節では FPB-RA4E2 の開発環境としてツールをインストールする。  
-次に示すツールごとのインストール手順を以下の項で示す。  
+開発環境として用いるツールとドライバを次に示す。  
+ツール
  - e² studio  
  - Tera Term  
+
+ドライバ
+ - FSP  
+
+### 1.1 ツールのインストール
+この節では e² studio と Tera Term をインストールする。  
+各ツールのインストール手順を以下の項で示す。
 
 #### 1.1.1 e² studio のインストール
 この項では FSP 同梱版の e² studio をインストールする。  
@@ -102,11 +106,11 @@
 8.  `インストール` を押下する。  
     <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
     > 注意：インストール押下後、画像に示す警告が表示された場合は `インストール(I)`・ `インストールする(I)` を押下し続行する  
-    <img alt="インストール時の警告(Windowsセキュリティ)の画面" src="../images/r1_e2installcarefull_01.png" width=40%>  
-    <img alt="インストール時の警告(Renesasセキュリティ)の画面" src="../images/r1_e2installcarefull_02.png" width=40%>  
+    > <img alt="インストール時の警告(Windowsセキュリティ)の画面" src="../images/r1_e2installcarefull_01.png" width=40%>  
+    > <img alt="インストール時の警告(Renesasセキュリティ)の画面" src="../images/r1_e2installcarefull_02.png" width=40%>  
 9.  「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、 PC ログイン時のユーザー名とパスワードを入力し続行する。
 > 確認：入力後次の画面が表示されればインストール成功  
-<img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
+> <img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
 
 #### 1.1.2 Tera Term のインストール
 この項では Tera Term をインストールする。  
@@ -137,7 +141,7 @@
 13.  `インストール(I)`を押下する。  
     <img alt="インストール準備完了の画面" src="../images/r1_ttinstall_13.png" width=60%>  
 > 確認：次の画像が表示されればインストール成功  
-<img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
+> <img alt="インストール完了の画面" src="../images/r1_ttinstallcheck_01.png" width=60%>  
 
 ### 1.2 ドライバのインストール
 [1.1 ツールのインストール](#11-ツールのインストール)にて FSP が同梱されたツールをインストールしているため、この節では追加でドライバをインストールする必要はない。  
@@ -152,7 +156,7 @@
 2. メニューの `ヘルプ(H)` > `e² studio について(A)` からバージョンを確認する  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
 > 確認： `Version:` がインストールしたいバージョンと一致していれば成功  
-<img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
+> <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
 
 
 #### 1.3.2 Tera Term のバージョン確認
@@ -163,11 +167,11 @@
 3.  `ヘルプ(H)` > `Tera Term について(A)...` 選択する。  
     <img alt="Tera Term のヘルプを開く画面" src="../images/r1_ttvercheck_02.png" width=40%>  
 > 確認： `Version` がインストールしたいバージョンと一致していれば成功  
-<img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
+> <img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
 
 
 ## 2. シリアルターミナルの使い方
-シリアルターミナルとは、 RS‑232/UART などのシリアルポートを通じて機器と通信し、送受信データを表示・操作するためのソフトウェアである。
+シリアルターミナルとは、シリアルポートを通じて機器と通信し、送受信データを表示・操作するためのソフトウェアである。
 この章では、本手順書でインストールした Tera Term をシリアルターミナルとして使う。
 ### 2.1 使用するツールと接続方法
 この節では、 FPB-RA4E2 を PC に接続する。  
@@ -179,7 +183,7 @@
 接続方法を次に示す。
 1. microB-USB変換ケーブルで FPB-RA4E2 と PC とを接続する
 > 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (<接続したポート名>)` があれば成功  
-<img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
+> <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
 ### 2.2 通信設定(ポート、ボーレートなど)
 この節では、 Tera Term にて FPB-RA4E2 とのシリアル通信の設定をする。  
@@ -221,10 +225,9 @@
 10.  `終了(F)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
 11. [6.2 デバッグの開始](#62-デバッグの開始)に従い、`test_uert` に対して手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_10.png" width=50%>  
 
 > 確認： Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
-<img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
+> <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
 ## 3. プロジェクト作成
 この章では、e² studio にて新規にFPB-RA4E2用のプロジェクトを作成する手順と、プロジェクトの構成について記載する。  
@@ -262,7 +265,7 @@
 15.  `終了` を押下する。  
     <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
 > 確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
-<img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
+> <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
 この節ではプロジェクトの構成とフォルダ・ファイルの役割について記載する。  
