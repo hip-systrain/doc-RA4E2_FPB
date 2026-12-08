@@ -152,7 +152,7 @@
 #### 1.3.1 e² studio のバージョン確認
 この項では e² studio のバージョンを確認する。  
 1.  e² studio を起動する。  
-2. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、Tera Term についてのウィンドウを開く。  
+2. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、e² studio についてのウィンドウを開く。  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
 > 確認： `Version:` がインストールしたいバージョンと一致していれば成功  
 > <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
