@@ -41,11 +41,11 @@
 ---
 
 ## 0. 概要
-この手順書では、FPB-RA4E2を用いた組み込み開発の手順について記載する。  
+この手順書では、 FPB-RA4E2 を用いた組み込み開発の手順について記載する。  
 
 ### 0.1 この手順書でできること
 <!-- 読者がこの手順書を最後まで進めると何ができるようになるかを書く -->
-この手順書は、FPB-RA4E2を用いた組み込み開発を始める際に利用することを想定しており、次ができることを目的としている。  
+この手順書は、 FPB-RA4E2 を用いた組み込み開発を始める際に利用することを想定しており、次ができることを目的としている。  
  -  FPB-RA4E2 を用いる開発環境の構築  
  -  FPB-RA4E2 の接続  
  -  プログラムの実装とデバッグの実行  
@@ -89,7 +89,7 @@
 #### 1.1.1 e² studio のインストール
 この項では FSP 同梱版の e² studio をインストールする。  
 > 2026/11/12時点での最新のバージョンである `2026-07` をインストールしている  
-1.  GitHub の[FSP リリースノート](https://github.com/renesas/fsp/releases) から最新バージョンのインストーラをダウンロードする。  
+1.  GitHub の[FSP リリースノート](https://github.com/renesas/fsp/releases) から Windows 用 e² studio(最新バージョン) のインストーラをダウンロードする。  
 2. ダウンロードしたインストーラを起動する。  
     <img alt="e² studio ダウンロード選択の画面" src="../images/r1_e2install_02.png" width=60%>  
 3.  `Current user` を選択する。  
@@ -114,7 +114,7 @@
 #### 1.1.2 Tera Term のインストール
 この項では Tera Term をインストールする。  
 > 2026/11/12時点での最新のバージョンである `5.7.1` をインストールしている  
-1.  GitHubの [Tera Term リリースノート](https://github.com/TeraTermProject/teraterm/releases) から最新バージョンのインストーラをダウンロードする。  
+1.  GitHub の [Tera Term リリースノート](https://github.com/TeraTermProject/teraterm/releases) から x64 版 Tera Term (最新バージョン)のインストーラをダウンロードする。  
 2. ダウンロードしたインストーラを起動する。  
     <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
 3.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
@@ -154,7 +154,7 @@
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、e² studio についてのウィンドウを開く。  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
-> 確認： `Version:` がインストールしたいバージョンと一致していれば成功  
+> 確認： `Version:` にあるバージョンが最新であれば成功  
 > <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
 
 
@@ -165,7 +165,7 @@
     <img alt="Tera Term の設定画面を閉じるの画面" src="../images/r1_ttvercheck_01.png" width=40%>  
 3.  `ヘルプ(H)` > `Tera Term について(A)...` を選択し、Tera Term についてのウィンドウを開く。  
     <img alt="Tera Term のヘルプを開く画面" src="../images/r1_ttvercheck_02.png" width=40%>  
-> 確認： `Version` がインストールしたいバージョンと一致していれば成功  
+> 確認： `Version` にあるバージョンが最新であれば成功  
 > <img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
 
 ### 1.3.3 FSP のバージョン確認
@@ -173,7 +173,7 @@
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `CMSIS Packs Management` > `Renesas RA` を選択し、`CMSIS Packs Management - Renesas RA` のウィンドウを開く。  
     <img alt="e² studio の pack location を開くの画面" src="../images/r1_fspvercheck_01.png" width=60%>  
-> 確認： `FSP` 内にインストールしたいバージョンが含まれていれば成功。  
+> 確認： `FSP` 内にあるバージョンが最新であれば成功  
 > <img alt="fsp のバージョン情報を開くの画面" src="../images/r1_fspvercheck_02.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
@@ -189,7 +189,7 @@
    - e² studio (書き込み・デバッグ用)  
 
 接続方法を次に示す。  
-1.  USB変換ケーブルで PC と FPB-RA4E2 とを接続する
+1.  USB変換ケーブルで PC と FPB-RA4E2 とを接続する。  
 > 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (<接続したポート名>)` があれば成功  
 > <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
 
@@ -232,9 +232,9 @@
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_08.png" width=50%>  
 10.  `終了(F)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
-11. [6.2 デバッグの開始](#62-デバッグの開始)に従い、`test_uert` に対して手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。  
+11. [6.2 デバッグの開始](#62-デバッグの開始)に従い、`test_uart` に対して手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。  
 
-> 確認： Tera Term の画面に `Hello World` の文字が 1s ごとに表示されていれば成功  
+> 確認： Tera Term の画面に `Hello World!` の文字が 1s ごとに表示されていれば成功  
 > <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
 
 ## 3. プロジェクト作成
@@ -242,6 +242,8 @@
 
 ### 3.1 新規プロジェクトの作成
 この節では、RTOSなしの新規プロジェクトを作成する。  
+e² studio の起動からプロジェクト作成までの手順を示す。  
+
 1.  e² studio を起動する。  
 2.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
     <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=40%>  
@@ -299,10 +301,10 @@
 この項ではコンフィグレーションエディタの概要と画面構成について記載する。  
 ソースコードの自動生成およびFSPの設定は、プロジェクト直下にある `configuration.xml` を開くことで表示される `コンフィグレーションエディタ` から行う。  
 コンフィグレーションエディタの構成を次に示す。  
-<img alt="コンフィグレーションエディタ構成の画面" src="../images/r1_e2config.png" width=60%>   
+<img alt="コンフィグレーションエディタ構成の画面" src="../images/r1_e2config.png" width=60%>  
 ①：押下することでソースコードが自動生成される  
-②：FSPの設定を行う  
-③：FSPの設定するタブを切り替える  
+②： FSP の設定を行う  
+③： FSP の設定するタブを切り替える  
 
 コンフィグレーションエディタのタブについて、各タブの概要を次に示す。タブの詳細は[Renesas公式資料](https://www.renesas.com/ja/document/qsg/renesas-ra-family-e2-studio-2023-10-or-higher-quick-start-guide?queryID=741640390418727f4c23eb0aa50d46ce)を参照すること。  
 | タブ名 | 概要 |
