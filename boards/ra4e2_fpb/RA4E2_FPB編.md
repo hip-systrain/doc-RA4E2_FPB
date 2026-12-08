@@ -147,12 +147,12 @@
 
 ### 1.3 インストールできたことの確認
 この節ではツールとドライバがインストールできたことの確認を行う。  
-ツールがインストールできたことの確認として、 e² studio と Tera Term のバージョンを確認する手順を以下の項で示す。  
+インストールできたことの確認として、各ツール、ドライバのバージョンを確認する手順を以下の項で示す。  
 
 #### 1.3.1 e² studio のバージョン確認
 この項では e² studio のバージョンを確認する。  
 1.  e² studio を起動する。  
-2. メニューの `ヘルプ(H)` > `e² studio について(A)` からバージョンを確認する  
+2. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、Tera Term についてのウィンドウを開く。  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
 > 確認： `Version:` がインストールしたいバージョンと一致していれば成功  
 > <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
@@ -163,11 +163,18 @@
 1.  Tera Term を起動する。  
 2.  `Tera Term:新しい接続` のウィンドウを閉じる。  
     <img alt="Tera Term の設定画面を閉じるの画面" src="../images/r1_ttvercheck_01.png" width=40%>  
-3.  `ヘルプ(H)` > `Tera Term について(A)...` 選択する。  
+3.  `ヘルプ(H)` > `Tera Term について(A)...` を選択し、Tera Term についてのウィンドウを開く。  
     <img alt="Tera Term のヘルプを開く画面" src="../images/r1_ttvercheck_02.png" width=40%>  
 > 確認： `Version` がインストールしたいバージョンと一致していれば成功  
 > <img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
 
+### 1.3.3 FSP のバージョン確認
+この項では FSP のバージョンを確認する。  
+1.  e² studio を起動する。  
+2. メニューの `ヘルプ(H)` > `CMSIS Packs Management` > `Renesas RA` を選択し、`CMSIS Packs Management - Renesas RA` のウィンドウを開く。  
+    <img alt="e² studio の pack location を開くの画面" src="../images/r1_fspvercheck_01.png" width=60%>  
+> 確認： `FSP` 内にインストールしたいボージョンが含まれていれば成功。  
+> <img alt="fsp のバージョン情報を開くの画面" src="../images/r1_fspvercheck_02.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
 この章では、シリアルターミナルの使い方について記載する。  
@@ -873,7 +880,6 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
 |:--|:--|:--|
 | インストーラをダウンロードする際に次の警告が出てくる <br> <img alt="e² studio インストーラのダウンロード時に出てくる警告の画面" src="../images/r1_trouble_01.png" width=50%> | Windows セキュリティの誤判定 | `閉じる` を押下してダウンロードを続行する |
 | ボードを接続してもデバイスマネージャーにシリアルデバイスが表示されない | USB ケーブルの断線 <br> ボードの故障 | 上長に報告・相談し機材を交換する |
-| Tera Term の起動時にシリアルデバイスが表示されない | ボードと PC が USB 接続されていない | [2.1](#21-使用するツールと接続方法)を実施する |
 
 ## 8. 参考資料
 
