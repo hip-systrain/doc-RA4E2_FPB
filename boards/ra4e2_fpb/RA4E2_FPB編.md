@@ -317,12 +317,12 @@
 <!-- 各題材の節は「作るもの → 配線 → プログラム → ビルドと書込み → 動作確認」の順で書く -->
 
 ### 4.1 題材1:LED点滅
-この節では、500msごとにLEDを点滅させるプログラムを実装する。  
+この節では、500ms ごとに LED を点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
     <img src="../images/r2_fsp_config_03.png" width=60%>
@@ -350,15 +350,15 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 7.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：マイコンボード上のLEDが500msごとに点滅していれば成功
+> 確認：マイコンボード上の LED が 500ms ごとに点滅していれば成功
 
 ### 4.2 題材2:ボタン入力
-この節では、スイッチを押している間LEDを点灯させるプログラムを実装する。  
+この節では、スイッチを押している間 LED を点灯させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
@@ -391,7 +391,7 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 8.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：マイコンボード上のスイッチを押している間、LEDが点灯していれば成功
+> 確認：マイコンボード上のスイッチを押している間、 LED が点灯していれば成功
 
 ### 4.3 題材3:UART出力
 
@@ -400,7 +400,7 @@
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
@@ -457,12 +457,12 @@
 
 ### 4.4 題材4:タイマ割込み
 
-この節では、タイマ割り込みを使用して500msごとにLEDを点滅させるプログラムを実装する。  
+この節では、タイマ割り込みを使用して 500ms ごとに LED を点滅させるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
@@ -527,7 +527,7 @@
     <img src="../images/r2_build_project_01.png" width=60%>
 13.   [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：マイコンボード上のLEDが500msごとに点滅していれば成功
+> 確認：マイコンボード上の LED が 500ms ごとに点滅していれば成功
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 この章では、 FreeRTOS を導入した題材を実装する。  
@@ -552,7 +552,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
@@ -631,7 +631,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     }
     ```
 17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。  
-    このファイルはLEDについてのスレッドを扱うファイルである。  
+    このファイルは LED についてのスレッドを扱うファイルである。  
 18. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。
     ```c
     /* LED Thread entry function */
@@ -657,15 +657,15 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     <img src="../images/r3_build_project_01.png" width=60%>
 20.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：マイコンボード上のLEDが500msごとに点滅していて、 Tera Term の画面にスイッチを押した回数が表示されれば成功
+> 確認：マイコンボード上の LED が 500ms ごとに点滅していて、 Tera Term の画面にスイッチを押した回数が表示されれば成功
 
 ### 5.3 題材6:タスク間通信
-この節では、LEDの点滅速度をボタンを押して切り替えるプログラムを実装する。  
+この節では、 LED の点滅速度をボタンを押して切り替えるプログラムを実装する。  
 なお、本ボードでは配線の必要はない。  
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにてLEDが接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
 3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
@@ -779,7 +779,7 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
     <img src="../images/r3_build_project_01.png" width=60%>
 19.  [6.2 デバッグの開始](#62-デバッグの開始)に従い、手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。
  
-> 確認：スイッチを押すたびにマイコンボード上のLEDの点滅速度が500msと100msで切り替われば成功
+> 確認：スイッチを押すたびにマイコンボード上の LED の点滅速度が 500ms と 100ms で切り替われば成功
 
 ## 6. デバッグ
 この章では、 e² studio からデバッグを行う方法について記載する。
