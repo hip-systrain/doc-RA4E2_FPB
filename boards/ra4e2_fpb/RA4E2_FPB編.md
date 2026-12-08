@@ -173,7 +173,7 @@
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `CMSIS Packs Management` > `Renesas RA` を選択し、`CMSIS Packs Management - Renesas RA` のウィンドウを開く。  
     <img alt="e² studio の pack location を開くの画面" src="../images/r1_fspvercheck_01.png" width=60%>  
-> 確認： `FSP` 内にインストールしたいボージョンが含まれていれば成功。  
+> 確認： `FSP` 内にインストールしたいバージョンが含まれていれば成功。  
 > <img alt="fsp のバージョン情報を開くの画面" src="../images/r1_fspvercheck_02.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
