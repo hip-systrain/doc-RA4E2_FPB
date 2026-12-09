@@ -532,9 +532,7 @@
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
 この章では、 FreeRTOS を導入した題材を実装する。  
 
-FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導入・設定](#51-freertosの導入設定)で示す。  
-
-題材5から題材6について、プロジェクトの FSP の設定、コーディング、書き込みの手順を[5.2 題材5:複数タスク](#52-題材5複数タスク)、[5.3 題材6:タスク間通信](#53-題材6タスク間通信)で示す。  
+FreeRTOS の導入するプロジェクトの作成方法と、題材5から題材6について、プロジェクトの FSP の設定、コーディング、書き込みの手順を以下で示す。  
 また、 e² studio ではデバッグを開始することでボードへのプログラムの書き込みが行えるので、デバッグの開始までを手順として記載している。  
 ### 5.1 FreeRTOSの導入・設定
 この節では、 FreeRTOS を導入したプロジェクトを作成する。
@@ -569,7 +567,8 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
+8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+    <img src="../images/r3_fsp_config_08.png" width=60%>
 9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
@@ -682,7 +681,8 @@ FreeRTOS の導入するプロジェクトの作成方法を[5.1 FreeRTOSの導�
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。
+8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+    <img src="../images/r3_fsp_config_08.png" width=60%>
 9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
