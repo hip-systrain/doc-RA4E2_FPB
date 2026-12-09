@@ -542,7 +542,8 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 3.  ` 次へ ` を押下する。  
     <img src="../images/r3_FreeRTOS_project_02.png" width=60%>
 4. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の手順15から手順16に従い、新規プロジェクト作成を終了する。
-> 確認：生成された configuration.xml ファイルを開き、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。
+> 確認：生成された configuration.xml ファイルを開き、 ` Stacks ` タブに ` FreeRTOS Port ` の Stack を確認できれば成功。  
+    <img src="../images/r3_fsp_config_20.png" width=60%>
 
 ### 5.2 題材5:複数タスク
 この節では、 LED を点滅させるタスクとボタンを押した回数を数えるタスクを同時に動かすプログラムを FreeRTOS で実装する。  
