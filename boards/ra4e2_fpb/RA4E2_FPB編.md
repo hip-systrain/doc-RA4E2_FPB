@@ -154,7 +154,7 @@
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、e² studio についてのウィンドウを開く。  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
-> 確認： `Version:` にあるバージョンが最新であれば成功  
+> 確認： `Version:` にあるバージョンがインストールしたバージョンと一致していれば成功  
 > <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
 
 
@@ -165,7 +165,7 @@
     <img alt="Tera Term の設定画面を閉じるの画面" src="../images/r1_ttvercheck_01.png" width=40%>  
 3.  `ヘルプ(H)` > `Tera Term について(A)...` を選択し、Tera Term についてのウィンドウを開く。  
     <img alt="Tera Term のヘルプを開く画面" src="../images/r1_ttvercheck_02.png" width=40%>  
-> 確認： `Version` にあるバージョンが最新であれば成功  
+> 確認： `Version` にあるバージョンがインストールしたバージョンと一致していれば成功  
 > <img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
 
 ### 1.3.3 FSP のバージョン確認
@@ -173,7 +173,7 @@
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `CMSIS Packs Management` > `Renesas RA` を選択し、`CMSIS Packs Management - Renesas RA` のウィンドウを開く。  
     <img alt="e² studio の pack location を開くの画面" src="../images/r1_fspvercheck_01.png" width=60%>  
-> 確認： `FSP` 内にあるバージョンが最新であれば成功  
+> 確認： `FSP` 内にあるバージョンがインストールしたバージョンと一致していれば成功  
 > <img alt="fsp のバージョン情報を開くの画面" src="../images/r1_fspvercheck_02.png" width=60%>  
 
 ## 2. シリアルターミナルの使い方
