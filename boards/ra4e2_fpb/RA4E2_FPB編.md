@@ -174,7 +174,7 @@
 2. メニューの `ヘルプ(H)` > `CMSIS Packs Management` > `Renesas RA` を選択し、`CMSIS Packs Management - Renesas RA` のウィンドウを開く。  
     <img alt="e² studio の pack location を開くの画面" src="../images/r1_fspvercheck_01.png" width=60%>  
 > 確認： `FSP` 内にあるバージョンがインストールしたバージョンと一致していれば成功  
-> <img alt="fsp のバージョン情報を開くの画面" src="../images/r1_fspvercheck_02.png" width=60%>  
+> <img alt="fsp のバージョン情報を開くの画面" src="../images/r1_fspvercheck_02.png" width=40%>  
 
 ## 2. シリアルターミナルの使い方
 この章では、シリアルターミナルの使い方について記載する。  
@@ -182,37 +182,36 @@
 また、この手順書ではシリアル通信の方式として UART を使用する。  
 
 ### 2.1 使用するツールと接続方法
-この節では、 FPB-RA4E2 を PC に接続する。  
-使用するツールを次に示す。  
- - ツール  
-   - Tera Term (シリアルターミナル用)  
-   - e² studio (書き込み・デバッグ用)  
+この節では、 PC - FPB-RA4E2 間でシリアル通信の接続をする。  
+また、この手順書ではシリアルターミナルに Tera Term を使用する。  
 
-接続方法を次に示す。  
 1.  USB変換ケーブルで PC と FPB-RA4E2 とを接続する。  
-> 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (<接続したポート名>)` があれば成功  
-> <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
+    > 確認：デバイスマネージャーの `ポート(COM と LPT)` 下に `USB シリアルデバイス (<接続したポート名>)` があれば成功  
+    > <img alt="PC 接続後の画面" src="../images/r1_mccheck_01.png" width=60%>  
+2. Tera Term を起動する。  
+3.  `シリアル` を選択する。  
+    <img alt="通信形式指定の画面" src="..\images\r1_ttsetserial_01.png" width=30%>  
+4. ボードに接続したシリアルデバイスを選択する。  
+    <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_02.png" width=30%>  
+5.  `OK` を押下する。  
+    <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_03.png" width=30%>  
+> 確認： Tera Term ウィンドウの左上に接続したポート名が表示されていれば成功  
+> <img alt="PC-ボード間シリアル通信接続完了の画面" src="..\images\r1_mccheck_05.png" width=40%>  
 
 ### 2.2 通信設定(ポート、ボーレートなど)
 この節では、 Tera Term にて PC - FPB-RA4E2 間のシリアル通信の設定をする。  
 
-1. Tera Term を起動する。  
-2.  `シリアル通信` を選択する。  
-    <img alt="通信形式指定の画面" src="..\images\r1_ttsetserial_01.png" width=30%>  
-3. ボードに接続したシリアルデバイスを選択する。  
-    <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_02.png" width=30%>  
-4.  `OK` を押下する。  
-    <img alt="通信形式指定完了の画面" src="..\images\r1_ttsetserial_03.png" width=30%>  
-5.  メニューから `設定(S)` > `シリアルポート(E)...` を選択することでシリアルポートのオプションを開く。  
+1.  メニューから `設定(S)` > `シリアルポート(E)...` を選択することでシリアルポートのオプションを開く。  
     <img alt="設定欄を開くの画面" src="..\images\r1_ttsetserial_04.png" width=50%>  
-6.  `スピード(E)` を `115200` に設定する。  
+2.  `スピード(E)` を `115200` に設定する。  
     <img alt="数値変更の画面" src="..\images\r1_ttsetserial_05.png" width=50%>  
-7.  `OK` を押下する。  
+3.  `OK` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_ttsetserial_06.png" width=50%>  
 > 確認：[2.3 動作確認](#23-動作確認)にてテストコードが実行できれば成功  
 
 ### 2.3 動作確認
-この節では、動作確認として e² studio を用いてテストコードを実行する。  
+この節では、 PC - FPB-RA4E2 間でのシリアル通信の動作確認として、テストコードを実行する。  
+また、 FPB-RA4E2 への書き込み・デバッグには e² studio を使用する。  
 
 1.  [GitHub](https://github.com/hip-systrain/doc-RA4E2_FPB) から `test_uart.zip` をダウンロードする。  
 2.  e² studio を起動する。  
@@ -226,7 +225,7 @@
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_05.png" width=30%>  
 7.  `参照(R)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_06.png" width=30%>  
-8.  `test_uart.zip` を選択する。  
+8. ダウンロードした `test_uart.zip` を選択する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_07.png" width=50%>  
 9.  `開く(O)` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_testuart_08.png" width=50%>  
