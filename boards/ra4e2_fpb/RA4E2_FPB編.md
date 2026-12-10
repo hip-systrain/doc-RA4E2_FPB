@@ -85,7 +85,7 @@
 
 #### 0.3.2 事前準備
 この手順書を読み進める上で、事前に準備することを次に示す。  
- - [doc-RA4E2_FPB](https://github.com/hip-systrain/doc-RA4E2_FPB) から `test_uart.zip` をダウンロードする。  
+ - [doc-RA4E2_FPB](https://github.com/hip-systrain/doc-RA4E2_FPB) の `sample` フォルダから `test_uart.zip` をダウンロードする。  
 
 ---
 
