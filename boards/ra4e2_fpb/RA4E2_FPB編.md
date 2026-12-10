@@ -174,7 +174,7 @@
 > 確認： `Version` にあるバージョンがインストールしたバージョンと一致していれば成功  
 > <img alt="Tera Term のバージョンを確認するの画面" src="../images/r1_ttvercheck_03.png" width=40%>  
 
-### 1.3.3 FSP のバージョン確認
+#### 1.3.3 FSP のバージョン確認
 この項では FSP のバージョンを確認する。  
 1.  e² studio を起動する。  
 2. メニューの `ヘルプ(H)` > `CMSIS Packs Management` > `Renesas RA` を選択し、`CMSIS Packs Management - Renesas RA` のウィンドウを開く。  
