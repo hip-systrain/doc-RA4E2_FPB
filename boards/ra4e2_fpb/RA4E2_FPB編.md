@@ -141,6 +141,7 @@
 > 2026/11/12時点での最新のバージョンである `5.7.1` をインストールしている  
 1.  [Tera Term - GitHub](https://github.com/TeraTermProject/teraterm/releases) のページ下部にある `Assets` から x64 版 Tera Term (最新バージョン)のインストーラをダウンロードする。  
     > インストーラ名： `XXk [teraterm-X.X.X-xXX.exe]`  
+    > <img alt="Tera Term インストーラ選択の画面" src="../images/r1_ttinstall_01.png" width=60%>  
 2. ダウンロードしたインストーラを起動する。  
     <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
 3.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
