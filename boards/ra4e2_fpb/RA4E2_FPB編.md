@@ -46,6 +46,10 @@
 | 0.23 | 2026/12/09 | 中西 要 | 5章修正 |
 | 0.24 | 2026/12/10 | 鵜飼 康太 | 0章修正 |
 | 0.25 | 2026/12/10 | 鵜飼 康太 | 2章修正 |
+| 0.26 | 2026/12/11 | 鵜飼 康太 | 0章修正 |
+| 0.27 | 2026/12/11 | 鵜飼 康太 | 1章修正 |
+| 0.28 | 2026/12/11 | 鵜飼 康太 | 2章修正 |
+| 0.29 | 2026/12/11 | 鵜飼 康太 | 3章修正 |
 
 ---
 
@@ -139,7 +143,7 @@
 #### 1.1.2 Tera Term のインストール
 この項では Tera Term をインストールする。  
 > 2026/11/12時点での最新のバージョンである `5.7.1` をインストールしている  
-1.  [Tera Term - GitHub](https://github.com/TeraTermProject/teraterm/releases) のページ下部にある `Assets` から x64 版 Tera Term (最新バージョン)のインストーラをダウンロードする。  
+1.  [Tera Term - GitHub](https://github.com/TeraTermProject/teraterm/releases) のページ下部にある `Assets` から x64 版 Tera Term (最新バージョン) のインストーラをダウンロードする。  
     > インストーラ名： `XXk [teraterm-X.X.X-xXX.exe]`  
     > <img alt="Tera Term インストーラ選択の画面" src="../images/r1_ttinstall_01.png" width=60%>  
 2. ダウンロードしたインストーラを起動する。  
