@@ -59,6 +59,8 @@
  -  PC - RA4E2 FPB 間の通信  
  -  プログラムの実装とデバッグの実行  
 
+また、これらの手順を進める上で不具合が発生した際は [7. トラブルシューティング](#7-トラブルシューティング)を参照すること。  
+
 ### 0.2 必要な機材
 この手順書で使用する機材を次に示す。  
 
@@ -72,20 +74,24 @@
 この手順書を利用するにあたり、必要な前提知識および事前に準備することについて記載する。  
 
 #### 0.3.1 前提知識
-この手順書を利用するにあたり、前提となる用語の概要を次に示す。  
+この手順書を利用するにあたり、必要となる前提知識を次に示す。  
+ -  C 言語  
+    - 関数のプロトタイプ宣言
+    - ヘッダファイルのインクルード
+ - 次の表に示す用語の概要  
 
-| 用語 | 概要 |
-| :- | :- |
-| RA4E2 FPB | RA4E2(マイコン) を搭載したプロトタイピング用ボード |
-| FSP(Flexible Software Package) | ルネサス製マイコンを用いた組み込みシステム開発向けのソフトウェアパッケージ |
-| e² studio | ルネサスマイコン用統合開発環境 (IDE) |
-| Tera Term | Windows向けのターミナルエミュレータ |
-| RTOS | 決められた時間内に処理を確実に終えることを重視して設計された OS |
-| UART | 非同期シリアル通信を行う通信方式の一種 |
+    | 用語 | 概要 |
+    | :- | :- |
+    | RA4E2 FPB | RA4E2(マイコン) を搭載したプロトタイピング用ボード |
+    | FSP(Flexible Software Package) | ルネサス製マイコンを用いた組み込みシステム開発向けのソフトウェアパッケージ |
+    | e² studio | ルネサスマイコン用統合開発環境 (IDE) |
+    | Tera Term | Windows向けのターミナルエミュレータ |
+    | J-link | フラッシュへの書き込みやデバッグを行う組み込みマイコン向けツールの一種 |
+    | RTOS | 決められた時間内に処理を確実に終えることを重視して設計された OS |
+    | UART | 非同期シリアル通信を行う通信方式の一種 |
 
 #### 0.3.2 事前準備
-この手順書を読み進める上で、事前に準備することを次に示す。  
- - [doc-RA4E2_FPB](https://github.com/hip-systrain/doc-RA4E2_FPB) の `sample` フォルダから `test_uart.zip` をダウンロードする。  
+この手順書を読み進める上で、事前に準備することはない。  
 
 ---
 
@@ -105,32 +111,36 @@
 #### 1.1.1 e² studio のインストール
 この項では FSP 同梱版の e² studio をインストールする。  
 > 2026/11/12時点での最新のバージョンである `2026-07` をインストールしている  
-1.  [e² studio - GitHub](https://github.com/renesas/fsp/releases) の `Assets` から Windows 用 e² studio(最新バージョン) のインストーラをダウンロードする。  
-2. ダウンロードしたインストーラを起動する。  
+1.  [e² studio - GitHub](https://github.com/renesas/fsp/releases) のページ下部にある `Assets` から Windows 用 e² studio(最新バージョン) のインストーラをダウンロードする。  
+    > インストーラ名： `setup_fsp_vX_X_X_e2s_v20XX-XX.X.exe`  
+    > <img alt="e² studio インストーラ選択の画面" src="../images/r1_e2install_01.png" width=60%>  
+3. ダウンロードしたインストーラを起動する。  
     <img alt="e² studio ダウンロード選択の画面" src="../images/r1_e2install_02.png" width=60%>  
-3.  `Current user` を選択する。  
+4.  `Current user` を選択する。  
     <img alt="インストールモードの選択の画面" src="../images/r1_e2install_03.png" width=40%>  
-4.  `Quick Install` を選択する。  
+5.  `Quick Install` を選択する。  
     <img alt="インストール形式選択の画面" src="../images/r1_e2install_04.png" width=60%>  
-5.  `Next>` を押下する。  
-    <img alt="インストール形式選択次への画面" src="../images/r1_e2install_05.png" width=60%>  
 6.  `Next>` を押下する。  
+    <img alt="インストール形式選択次への画面" src="../images/r1_e2install_05.png" width=60%>  
+7.  `Next>` を押下する。  
     <img alt="インストール条件精査の画面" src="../images/r1_e2install_06.png" width=60%>  
-7.  `ソフトウェア契約の条件に同意します` にチェックを入れる。  
+8.  `ソフトウェア契約の条件に同意します` にチェックを入れる。  
     <img alt="使用許諾契約書の同意の画面" src="../images/r1_e2install_07.png" width=60%>  
-8.  `インストール` を押下する。  
+9.  `インストール` を押下する。  
     <img alt="インストール開始の画面" src="../images/r1_e2install_08.png" width=60%>  
     > 注意：インストール押下後、画像に示す警告が表示された場合は `インストール(I)`・ `インストールする(I)` を押下し続行する  
     > <img alt="インストール時の警告(Windowsセキュリティ)の画面" src="../images/r1_e2installcarefull_01.png" width=40%>  
     > <img alt="インストール時の警告(Renesasセキュリティ)の画面" src="../images/r1_e2installcarefull_02.png" width=40%>  
-9.  「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、 PC ログイン時のユーザー名とパスワードを入力し続行する。
+10. 「この不明な発行元からのアプリがデバイスに変更を加えることを許可しますか？」と表示されたら、管理者の ID と パスワードを入力する。  
 > 確認：次の画面が表示されればインストール成功  
+> 備考：インストールの完了後、ブラウザ上に表示されるページは閉じて良い  
 > <img alt="インストール完了の画面" src="../images/r1_e2installcheck_01.png" width=60%>  
 
 #### 1.1.2 Tera Term のインストール
 この項では Tera Term をインストールする。  
 > 2026/11/12時点での最新のバージョンである `5.7.1` をインストールしている  
-1.  [Tera Term - GitHub](https://github.com/TeraTermProject/teraterm/releases) の `Assets` から x64 版 Tera Term (最新バージョン)のインストーラをダウンロードする。  
+1.  [Tera Term - GitHub](https://github.com/TeraTermProject/teraterm/releases) のページ下部にある `Assets` から x64 版 Tera Term (最新バージョン)のインストーラをダウンロードする。  
+    > インストーラ名： `XXk [teraterm-X.X.X-xXX.exe]`  
 2. ダウンロードしたインストーラを起動する。  
     <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
 3.  `現在のユーザー用にインストール(M)(推奨)` を選択する。  
@@ -168,7 +178,13 @@
 #### 1.3.1 e² studio のバージョン確認
 この項では e² studio のバージョンを確認する。  
 1.  e² studio を起動する。  
-2. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、e² studio についてのウィンドウを開く。  
+2.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
+    <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=40%>  
+3.  `起動` を押下する。  
+    <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=40%>  
+4.  `キャンセル` を押下する。  
+    <img alt="Renesas ログインの画面" src="../images/r1_e2boot_06.png" width=40%>  
+5. メニューの `ヘルプ(H)` > `e² studio について(A)` を選択し、e² studio についてのウィンドウを開く。  
     <img alt="e² studio のヘルプを開くの画面" src="../images/r1_e2vercheck_01.png" width=60%>  
 > 確認： `Version:` にあるバージョンがインストールしたバージョンと一致していれば成功  
 > <img alt="e² studio のバージョンを確認するの画面" src="../images/r1_e2vercheck_02.png" width=40%>  
@@ -223,33 +239,10 @@
     <img alt="数値変更の画面" src="..\images\r1_ttsetserial_05.png" width=50%>  
 3.  `OK` を押下する。  
     <img alt="通信設定完了の画面" src="..\images\r1_ttsetserial_06.png" width=50%>  
-> 確認：[2.3 動作確認](#23-動作確認)にてテストコードが実行できれば成功  
+> 確認： [4.3 題材 3 : UART 出力](#43-題材3uart出力) が完了できれば成功  
 
 ### 2.3 動作確認
-この節では、 PC - RA4E2 FPB 間でのシリアル通信の動作確認として、テストコードを実行する。  
-また、 RA4E2 FPB への書き込み・デバッグには e² studio を使用する。  
-
-1.  e² studio を起動する。  
-2. メニューから `ファイル(F)` > `インポート(I)` を選択することでインポートウィザードを開く。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_02.png" width=50%>  
-3.  `一般` > `既存プロジェクトをワークスペースへ` を選択する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_03.png" width=30%>  
-4.  `次へ(N)` を押下する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_04.png" width=30%>  
-5.  `アーカイブ・ファイルの選択` を選択する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_05.png" width=30%>  
-6.  `参照(R)` を押下する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_06.png" width=30%>  
-7.  [0.3.2 事前準備](#032-事前準備)でダウンロードした `test_uart.zip` を選択する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_07.png" width=50%>  
-8.  `開く(O)` を押下する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_08.png" width=50%>  
-9.  `終了(F)` を押下する。  
-    <img alt="通信設定完了の画面" src="..\images\r1_testuart_09.png" width=30%>  
-10. [6.2 デバッグの開始](#62-デバッグの開始)に従い、`test_uart` に対して手順1から手順3を行うことでプログラムの書き込みを行い、デバッグを開始する。  
-
-> 確認： Tera Term の画面に `Hello World!` の文字が 1s ごとに表示されていれば成功  
-> <img alt="通信設定完了の画面" src="..\images\r1_testuartcheck_01.png" width=50%>  
+[4.3 題材 3 : UART 出力](#43-題材3uart出力)の実施をもってシリアル通信の動作確認とするため、この節では動作確認を行う必要はない。  
 
 ## 3. プロジェクト作成
 この章では、e² studio にて新規にRA4E2 FPB用のプロジェクトを作成する手順と、プロジェクトの構成について記載する。  
@@ -259,10 +252,6 @@
 e² studio の起動からプロジェクト作成までの手順を示す。  
 
 1.  e² studio を起動する。  
-2.  `この選択をデフォルトとして使用し、今後この質問を表示しない(U)` にチェックを入れる。  
-    <img alt="ワークスペース作成の画面" src="../images/r1_e2boot_04.png" width=40%>  
-3.  `起動` を押下する。  
-    <img alt="e² studio 起動の画面" src="../images/r1_e2boot_05.png" width=40%>  
 4. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
     <img alt="ファイル作成開始の画面" src="../images/r1_e2newproject_01.png" width=60%>  
 5.  `Renesas RA C/C++ Project` を選択する。  
@@ -279,15 +268,19 @@ e² studio の起動からプロジェクト作成までの手順を示す。
 10. `次へ` を押下する。  
     <img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=60%>  
 11. `次へ` を押下する。  
-    <img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=60%>  
-12. `次へ` を押下する。  
     <img alt="プロジェクトタイプ選択次への画面" src="../images/r1_e2newproject_09.png" width=60%>  
+12. `次へ` を押下する。  
+    <img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=60%>  
 13.  `次へ` を押下する。  
     <img alt="RTOS選択の画面" src="../images/r1_e2newproject_10.png" width=60%>  
 14.  `Bare Metal - minimal` を選択する。  
     <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
 15.  `終了` を押下する。  
     <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
+16.  `常にこの設定を使用する(R)` にチェックを入れる。  
+    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_14.png" width=40%>  
+17.  `パースペクティブを開く(O)` を押下する。  
+    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_15.png" width=40%>  
 > 確認： `プロジェクト・ワークスペース` 内に作成したプロジェクトが作成されていれば成功  
 > <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
