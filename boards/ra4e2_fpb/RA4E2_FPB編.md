@@ -152,7 +152,7 @@
 この項では Tera Term をインストールする。  
 > 2026/11/12時点での最新のバージョンである `5.7.1` をインストールしている  
 1.  [Tera Term - GitHub](https://github.com/TeraTermProject/teraterm/releases) のページ下部にある `Assets` から x64 版 Tera Term (最新バージョン) のインストーラをダウンロードする。  
-    > インストーラ名： `teraterm-X.X.X-xXX.exe`  
+    > インストーラ名： `teraterm-X.X.X-x64.exe`  
     > <img alt="Tera Term インストーラ選択の画面" src="../images/r1_ttinstall_01.png" width=60%>  
 2. ダウンロードしたインストーラを起動する。  
     <img alt="Tera Term ダウンロード選択の画面" src="../images/r1_ttinstall_02.png" width=60%>  
@@ -271,7 +271,7 @@ e² studio の起動からプロジェクト作成までの手順を示す。
     <img alt="テンプレ選択の画面" src="../images/r1_e2newproject_02.png" width=50%>  
 4.  `次へ` を押下する。  
     <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=50%>  
-5.  `Project name` を記入する。  
+5.  `Project name` に新規プロジェクト名を記入する。  
     > 注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。  
     <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=50%>  
 6.  `次へ` を押下する。  
