@@ -265,37 +265,39 @@
 e² studio の起動からプロジェクト作成までの手順を示す。  
 
 1.  e² studio を起動する。  
-4. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
-    <img alt="ファイル作成開始の画面" src="../images/r1_e2newproject_01.png" width=60%>  
-5.  `Renesas RA C/C++ Project` を選択する。  
-    <img alt="テンプレ選択の画面" src="../images/r1_e2newproject_02.png" width=60%>  
-6.  `次へ` を押下する。  
-    <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=60%>  
-7.  `Project name` を記入する。  
+2. メニューから `ファイル` > `新規` > `Renesas C/C++ Project` > `Renesas RA` を選択する。  
+    <img alt="ファイル作成開始の画面" src="../images/r1_e2newproject_01.png" width=50%>  
+3.  `Renesas RA C/C++ Project` を選択する。  
+    <img alt="テンプレ選択の画面" src="../images/r1_e2newproject_02.png" width=50%>  
+4.  `次へ` を押下する。  
+    <img alt="テンプレ選択次への画面" src="../images/r1_e2newproject_03.png" width=50%>  
+5.  `Project name` を記入する。  
     > 注意： `Project name` は半角英数字、_(アンダーバー)のみで構成することを推奨する。  
-    <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=60%>  
-8.  `次へ` を押下する。  
-    <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=60%>  
-9.  `Device Selection` の `Board` を `FPB-RA4E2` に設定する。  
-    <img alt="ボード選択の画面" src="../images/r1_e2newproject_06.png" width=60%>  
+    <img alt="プロジェクト名入力の画面" src="../images/r1_e2newproject_04.png" width=50%>  
+6.  `次へ` を押下する。  
+    <img alt="プロジェクト名入力次への画面" src="../images/r1_e2newproject_05.png" width=50%>  
+7.  `Device Selection` の `Board` を `FPB-RA4E2` に設定する。  
+    <img alt="ボード選択の画面" src="../images/r1_e2newproject_06.png" width=50%>  
+8. `次へ` を押下する。  
+    <img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=50%>  
+9. `次へ` を押下する。  
+    <img alt="プロジェクトタイプ選択次への画面" src="../images/r1_e2newproject_09.png" width=50%>  
 10. `次へ` を押下する。  
-    <img alt="ボード選択次への画面" src="../images/r1_e2newproject_07.png" width=60%>  
-11. `次へ` を押下する。  
-    <img alt="プロジェクトタイプ選択次への画面" src="../images/r1_e2newproject_09.png" width=60%>  
-12. `次へ` を押下する。  
-    <img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=60%>  
-13.  `次へ` を押下する。  
-    <img alt="RTOS選択の画面" src="../images/r1_e2newproject_10.png" width=60%>  
-14.  `Bare Metal - minimal` を選択する。  
-    <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=60%>  
-15.  `終了` を押下する。  
-    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=60%>  
-16.  `常にこの設定を使用する(R)` にチェックを入れる。  
-    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_14.png" width=40%>  
-17.  `パースペクティブを開く(O)` を押下する。  
-    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_15.png" width=40%>  
+    <img alt="バンドル選択次への画面" src="../images/r1_e2newproject_08.png" width=50%>  
+11.  `次へ` を押下する。  
+    <img alt="RTOS選択の画面" src="../images/r1_e2newproject_10.png" width=50%>  
+12.  `Bare Metal - minimal` を選択する。  
+    <img alt="Minimal選択の画面" src="../images/r1_e2newproject_11.png" width=50%>  
+13.  `終了` を押下する。  
+    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_12.png" width=50%>  
+14.  `常にこの設定を使用する(R)` にチェックを入れる。  
+    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_14.png" width=50%>  
+15.  `パースペクティブを開く(O)` を押下する。  
+    <img alt="プロジェクト作成設定完了の画面" src="../images/r1_e2newproject_15.png" width=50%>  
+16. メニューから `ウィンドウ(W)` > `ビューの表示(V)` > `プロジェクト・エクスプローラー` を押下することで `プロジェクト・エクスプローラー` を表示する。  
+    <img alt="プロジェクトエクスプローラー表示の画面" src="../images/r1_e2newproject_16.png" width=50%>  
 > 確認： `プロジェクト・エクスプローラー` 内に作成したプロジェクトが作成されていれば成功  
-> 注意： `プロジェクト・エクスプローラー` は `ようこそ` のウィンドウを閉じているときに確認できる  
+> 注意： `ようこそ` のウィンドウが表示されている間、`プロジェクト・エクスプローラー` は表示されない  
 > <img alt="プロジェクト作成後の画面" src="../images/r1_e2newproject_13.png" width=60%>  
 
 ### 3.2 プロジェクトの構成(フォルダ・ファイルの役割)
