@@ -748,7 +748,7 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
         | Name | SW Thread |
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
-8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでスレッドを生成する。  
+8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでもう一つスレッドを生成する。  
     <img src="../images/r3_fsp_config_08.png" width=60%>
 9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
