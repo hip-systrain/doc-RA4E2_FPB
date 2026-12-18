@@ -362,10 +362,13 @@ e² studio の起動からプロジェクト作成までの手順を示す。
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン (P2 > P207) の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
 3.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
-    <img src="../images/r2_fsp_config_03.png" width=60%>
+    <img src="../images/r2_fsp_config_03.png" width=60%>  
+        > 注意： ` configuration.xml ` ファイルを保存せずに ` Generate Project Content ` ボタンを押下すると次の画面が出る。  
+        >  ` 続行 ` ボタンを押下することでファイルを保存して続けることができる。
+        > <img src="../images/r3_generate_content.png" width=60%>  
 4.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 5.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。  
@@ -400,12 +403,15 @@ e² studio の起動からプロジェクト作成までの手順を示す。
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン (P2 > P207) の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン (P3 > P304) の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
-    <img src="../images/r2_fsp_config_03.png" width=60%>
+    <img src="../images/r2_fsp_config_03.png" width=60%>  
+        > 注意： ` configuration.xml ` ファイルを保存せずに ` Generate Project Content ` ボタンを押下すると次の画面が出る。  
+        >  ` 続行 ` ボタンを押下することでファイルを保存して続けることができる。
+        > <img src="../images/r3_generate_content.png" width=60%>  
 5.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 6.  エディターにて ` hal_entry.c ` ファイルの ` hal_entry ` 関数を次のように書き換える。  
@@ -446,16 +452,19 @@ e² studio の起動からプロジェクト作成までの手順を示す。
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン (P2 > P207) の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン (P3 > P304) の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
 5.   ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
     <img src="../images/r2_fsp_config_06.png" width=60%>
 6.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
-    <img src="../images/r2_fsp_config_03.png" width=60%>
+    <img src="../images/r2_fsp_config_03.png" width=60%>  
+        > 注意： ` configuration.xml ` ファイルを保存せずに ` Generate Project Content ` ボタンを押下すると次の画面が出る。  
+        >  ` 続行 ` ボタンを押下することでファイルを保存して続けることができる。
+        > <img src="../images/r3_generate_content.png" width=60%>  
 7.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 8.  エディターにて ` hal_entry.c ` ファイルの冒頭に次のコードを記入する。  
@@ -514,9 +523,9 @@ e² studio の起動からプロジェクト作成までの手順を示す。
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r2_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン (P2 > P207) の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r2_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン (P3 > P304) の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Stacks ` ペインの ` New Stack ` ボタンを押下する。  
     <img src="../images/r2_fsp_config_05.png" width=60%>
@@ -540,7 +549,10 @@ e² studio の起動からプロジェクト作成までの手順を示す。
 
         <img src="../images/r2_fsp_config_09.png" width=60%>
 8.   ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
-    <img src="../images/r2_fsp_config_03.png" width=60%>
+    <img src="../images/r2_fsp_config_03.png" width=60%>  
+        > 注意： ` configuration.xml ` ファイルを保存せずに ` Generate Project Content ` ボタンを押下すると次の画面が出る。  
+        >  ` 続行 ` ボタンを押下することでファイルを保存して続けることができる。
+        > <img src="../images/r3_generate_content.png" width=60%>  
 9.   ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の  ` hal_entry.c ` をダブルクリックすることで開く。  
     <img src="../images/r2_cording_01.png" width=60%>
 10. エディターにて ` hal_entry.c ` ファイルの ` hal_entry` 関数より以前に次のコードを記入することで、 ` timer_callback ` 関数を定義する。  
@@ -614,9 +626,9 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン (P2 > P207) の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン (P3 > P304) の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
@@ -632,7 +644,6 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
 8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでもう一つスレッドを生成する。  
-    <img src="../images/r3_fsp_config_08.png" width=60%>
 9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
@@ -647,7 +658,10 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 12. ` Connectivity `  >  ` UART(r_sci_uart) ` を選択することで、スレッドに UART モジュールを追加する。  
     <img src="../images/r3_fsp_config_13.png" width=60%>
 13. ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
-    <img src="../images/r3_fsp_config_14.png" width=60%>
+    <img src="../images/r3_fsp_config_14.png" width=60%>  
+    > 注意： ` configuration.xml ` ファイルを保存せずに ` Generate Project Content ` ボタンを押下すると次の画面が出る。  
+    >  ` 続行 ` ボタンを押下することでファイルを保存して続けることができる。
+    > <img src="../images/r3_generate_content.png" width=60%>  
 14. ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。  
     このファイルはスイッチについてのスレッドを扱うファイルである。  
 15. エディターにて ` sw_thread_entry.c ` ファイルの冒頭に次のコードを記入する。  
@@ -697,7 +711,7 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
     ```
 17.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` led_thread_entry.c ` をダブルクリックすることで開く。  
     このファイルは LED についてのスレッドを扱うファイルである。  
-18. エディターにて ` led_thread.entry.c ` ファイルに次のコードを記入する。  
+18. エディターにて ` led_thread.entry.c ` ファイルの ` led_thread_entry ` 関数を次のように書き換える。  
     (コマンドブロックは、自動生成されたコメント ` LED Thread entry function ` から、自動生成された ` led_thread_entry ` 関数の終わりまでを記載している。)
     ```c
     /* LED Thread entry function */
@@ -735,9 +749,9 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 
 1.   ` プロジェクトエクスプローラー ` ビューから ` configuration.xml ` をダブルクリックすることで開く。  
     <img src="../images/r3_fsp_config_01.png" width=60%>
-2.   ` Pins ` タブにて LED が接続されているピン(P207)の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
+2.   ` Pins ` タブにて LED が接続されているピン (P2 > P207) の ` Mode ` 項目を ` Output Mode (Initial Low) ` に設定する。  
     <img src="../images/r3_fsp_config_02.png" width=60%>
-3.   ` Pins ` タブにてスイッチが接続されているピン(P304)の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
+3.   ` Pins ` タブにてスイッチが接続されているピン (P3 > P304) の ` Pull up/down ` 項目を ` Input pull-up ` に設定する。  
     <img src="../images/r3_fsp_config_19.png" width=60%>
 4.   ` Stacks ` タブにて ` Threads ` ペインのツリーから ` New Thread ` を選択する。  
     <img src="../images/r3_fsp_config_05.png" width=60%>
@@ -753,7 +767,6 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 
         <img src="../images/r3_fsp_config_09.png" width=60%>
 8.   ` Threads ` ペインの ` New Thread ` ボタンを押下することでもう一つスレッドを生成する。  
-    <img src="../images/r3_fsp_config_08.png" width=60%>
 9.   ` プロパティー ` タブにて ` Thread ` の ` Symbol ` と ` Name ` を次のように設定する。  
         | 項目 | 内容 |
         | -- | -- |
@@ -774,7 +787,10 @@ FreeRTOS の導入するプロジェクトの作成方法と、題材5から題�
 
         <img src="../images/r3_fsp_config_17.png" width=60%>
 13.  ` Generate Project Content ` ボタンを押下することでファイルを生成する。  
-    <img src="../images/r3_fsp_config_18.png" width=60%>
+    <img src="../images/r3_fsp_config_18.png" width=60%>  
+        > 注意： ` configuration.xml ` ファイルを保存せずに ` Generate Project Content ` ボタンを押下すると次の画面が出る。  
+        >  ` 続行 ` ボタンを押下することでファイルを保存して続けることができる。
+        > <img src="../images/r3_generate_content.png" width=60%>  
 14.  ` プロジェクトエクスプローラー ` ビューから ` src\ ` 下の ` sw_thread_entry.c ` をダブルクリックすることで開く。
 15. エディターにて ` sw_thread.entry.c ` ファイルの ` sw_thread_entry ` 関数を次のように書き換える。  
     (コマンドブロックは、自動生成されたコメント ` SW Thread entry function ` から、自動生成された ` sw_thread_entry ` 関数の終わりまでを記載している。)
